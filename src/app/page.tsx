@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
@@ -32,7 +32,7 @@ const pillars = [
     icon: FlaskConical,
     title: "Virtual practicals",
     description:
-      "Explore practical concepts by changing variables and seeing what happens — before or after the lab.",
+      "Explore practical concepts by changing variables and seeing what happens â€” before or after the lab.",
     href: "/practicals",
     note: "Interactive simulations",
   },
@@ -42,7 +42,7 @@ const pillars = [
     description:
       "Practise with questions built around WAEC, JAMB/UTME and NECO. See the answer and the reason behind it.",
     href: "/exam",
-    note: "WAEC · JAMB · NECO",
+    note: "WAEC Â· JAMB Â· NECO",
   },
   {
     icon: CheckCircle2,
@@ -56,7 +56,7 @@ const pillars = [
     icon: BarChart3,
     title: "Your progress",
     description:
-      "See where you’re strong and which topics need another look. Available when you sign in.",
+      "See where youâ€™re strong and which topics need another look. Available when you sign in.",
     href: "/account",
     note: "With an account",
   },
@@ -97,19 +97,31 @@ export default function Home() {
           aria-hidden="true"
           style={{
             background:
-              "radial-gradient(ellipse 60% 55% at 78% 20%, rgba(31, 90, 85, 0.10) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 10% 80%, rgba(184, 121, 26, 0.06) 0%, transparent 70%)",
+              "radial-gradient(ellipse 55% 60% at 72% 30%, rgba(26, 92, 86, 0.14) 0%, transparent 68%), radial-gradient(ellipse 35% 35% at 8% 75%, rgba(184, 121, 26, 0.08) 0%, transparent 70%), linear-gradient(180deg, #fbfaf6 0%, #f2f5f3 100%)",
+          }}
+        />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.35]"
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(22,34,33,0.028) 1px, transparent 1px), linear-gradient(to bottom, rgba(22,34,33,0.028) 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
           }}
         />
         <div className="container-page relative grid gap-12 py-16 md:grid-cols-12 md:gap-10 md:py-24 lg:py-28">
           <div className="md:col-span-7">
-            <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">
-              For secondary school and exam preparation
-            </p>
-            <h1 className="mt-6 max-w-[12ch] font-serif text-[2.75rem] leading-[1.06] tracking-[-0.03em] text-ink sm:text-[3.5rem] md:text-[4.25rem] text-balance">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#cfe0dc] bg-white/75 px-3 py-1.5 backdrop-blur-sm">
+              <span className="size-1.5 rounded-full bg-teal" aria-hidden="true" />
+              <p className="font-mono text-[0.625rem] font-medium tracking-[0.12em] uppercase text-teal">
+                For WAEC, JAMB &amp; NECO preparation
+              </p>
+            </div>
+            <h1 className="mt-7 max-w-[11ch] font-serif text-[2.9rem] leading-[1.04] tracking-[-0.035em] text-ink sm:text-[3.75rem] md:text-[4.5rem] text-balance">
               Understand the topic.
-              <span className="text-ink-muted"> Not just the answer.</span>
+              <span className="block text-teal">Not just the answer.</span>
             </h1>
-            <p className="mt-7 max-w-[34rem] text-[1.0625rem] leading-[1.8] text-ink-muted text-pretty">
+            <p className="mt-7 max-w-[34rem] text-[1.0625rem] leading-[1.85] text-ink-muted text-pretty">
               Sabi is a learning space where you can ask questions, get clear explanations,
               practise for WAEC, JAMB and NECO, and explore practicals. Free to start, no
               account needed.
@@ -119,59 +131,59 @@ export default function Home() {
                 Start learning free
                 <ArrowRight size={16} aria-hidden="true" />
               </ButtonLink>
-              <ButtonLink href="/exam" variant="secondary" className="w-full sm:w-auto">
+              <ButtonLink href="/exam" variant="secondary" className="w-full sm:w-auto bg-white/70">
                 Browse exam questions
               </ButtonLink>
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8125rem] text-ink-soft">
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.8125rem] text-ink-muted">
               <span className="flex items-center gap-2">
-                <span className="size-1 rounded-full bg-teal" aria-hidden="true" />
+                <CheckCircle2 size={14} className="text-teal" aria-hidden="true" />
                 No sign-up for Starter
               </span>
               <span className="flex items-center gap-2">
-                <span className="size-1 rounded-full bg-teal" aria-hidden="true" />
-                WAEC, JAMB &amp; NECO
+                <CheckCircle2 size={14} className="text-teal" aria-hidden="true" />
+                Real explanations, not just scores
               </span>
             </div>
           </div>
 
-          <div className="md:col-span-5 md:pt-4">
-            <div className="rounded-[6px] border border-line-strong bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(22,34,33,0.04),0_12px_32px_rgba(22,34,33,0.04)]">
+          <div className="md:col-span-5 md:pt-6">
+            <div className="rounded-[8px] border border-line-strong bg-white/95 p-5 sm:p-6 shadow-[0_1px_2px_rgba(19,33,32,0.05),0_18px_44px_rgba(19,33,32,0.08)] backdrop-blur-sm">
               <div className="flex items-center justify-between gap-4">
                 <p className="font-mono text-[0.6875rem] font-medium tracking-[0.1em] uppercase text-ink-soft">
                   Try asking the tutor
                 </p>
-                <span className="inline-flex items-center gap-1.5 rounded-[3px] bg-teal-soft px-2 py-1 text-[0.6875rem] font-medium text-teal">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-soft px-2.5 py-1 text-[0.6875rem] font-medium text-teal">
                   <span className="size-1.5 rounded-full bg-[#3a9a7a]" aria-hidden="true" />
-                  Ready
+                  AI tutor
                 </span>
               </div>
               <div className="mt-5 space-y-2.5">
                 {[
-                  "Explain photosynthesis like I’m in SS2",
+                  "Explain photosynthesis like Iâ€™m in SS2",
                   "How do I solve quadratic equations?",
-                  "What is Newton’s second law?",
+                  "What is Newtonâ€™s second law?",
                 ].map((q) => (
                   <Link
                     key={q}
                     href={`/learn?q=${encodeURIComponent(q)}`}
-                    className="group flex items-start justify-between gap-4 rounded-[3px] border border-line bg-[#fbfbf8] px-4 py-3.5 text-[0.9375rem] text-ink transition-[border-color,background-color] duration-150 hover:border-line-strong hover:bg-white"
+                    className="group flex items-start justify-between gap-4 rounded-[6px] border border-line bg-[#fbfbf9] px-4 py-3.5 text-[0.9375rem] text-ink transition-[border-color,background-color,transform] duration-150 hover:border-[#b7cfc9] hover:bg-teal-soft/40"
                   >
                     <span className="leading-[1.55]">{q}</span>
                     <ArrowRight
                       size={16}
-                      className="mt-0.5 shrink-0 text-ink-soft transition-transform duration-150 group-hover:translate-x-0.5"
+                      className="mt-0.5 shrink-0 text-ink-soft transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-teal"
                       aria-hidden="true"
                     />
                   </Link>
                 ))}
               </div>
               <div className="mt-5 flex items-start gap-3 border-t border-line pt-5">
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-[3px] bg-teal-soft text-teal">
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-[6px] bg-teal text-white">
                   <MessageCircle size={16} aria-hidden="true" />
                 </div>
                 <p className="text-[0.8125rem] leading-[1.7] text-ink-muted">
-                  The tutor explains step by step, gives worked examples, and asks follow-up questions.
+                  <span className="font-medium text-ink">Step-by-step explanations.</span> Ask follow-ups, get worked examples, and practise what you learn.
                 </p>
               </div>
             </div>
@@ -213,7 +225,7 @@ export default function Home() {
             </div>
             <div className="md:col-span-5">
               <p className="text-[1rem] leading-[1.8] text-ink-muted max-w-[34rem] text-pretty md:pb-1">
-                Each part is built around a real study task — understanding a topic, working
+                Each part is built around a real study task â€” understanding a topic, working
                 through exam questions, or testing an idea in a practical.
               </p>
             </div>
@@ -263,7 +275,7 @@ export default function Home() {
                 A simple study loop.
               </h2>
               <p className="mt-4 text-[1rem] leading-[1.8] text-ink-muted text-pretty">
-                You don’t need to set up a classroom or a timetable. Start with one question.
+                You donâ€™t need to set up a classroom or a timetable. Start with one question.
               </p>
             </div>
             <div className="md:col-span-8">
@@ -301,7 +313,7 @@ export default function Home() {
                 Subjects and topics
               </p>
               <h2 className="mt-4 font-serif text-[2rem] leading-[1.15] tracking-[-0.02em] sm:text-[2.25rem] text-balance">
-                Start with what you’re studying.
+                Start with what youâ€™re studying.
               </h2>
             </div>
             <Link href="/topics" className="inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-teal hover:text-teal-deep transition-colors duration-150">
@@ -346,7 +358,7 @@ export default function Home() {
             </h2>
             <p className="mt-4 text-[1rem] leading-[1.8] text-ink-muted text-pretty">
               Work through questions by subject and exam type. After each answer you see a
-              plain explanation — so a wrong answer becomes something you understand.
+              plain explanation â€” so a wrong answer becomes something you understand.
             </p>
             <div className="mt-7 flex flex-wrap gap-2">
               {["WAEC", "JAMB / UTME", "NECO"].map((exam) => (
@@ -386,7 +398,7 @@ export default function Home() {
                 Try the experiment, see the idea.
               </h2>
               <p className="mt-4 text-[1rem] leading-[1.8] text-ink-muted text-pretty">
-                Change the variables, watch the result, and read what it means. Simulations are digital models — useful for learning, not a replacement for every real lab.
+                Change the variables, watch the result, and read what it means. Simulations are digital models â€” useful for learning, not a replacement for every real lab.
               </p>
             </div>
             <Link href="/practicals" className="inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-teal hover:text-teal-deep shrink-0 transition-colors duration-150">
@@ -429,11 +441,11 @@ export default function Home() {
                 Pricing
               </p>
               <h2 className="mt-4 font-serif text-[2rem] leading-[1.15] tracking-[-0.02em] sm:text-[2.25rem] text-balance">
-                Start free. Go further when you’re ready.
+                Start free. Go further when youâ€™re ready.
               </h2>
               <p className="mt-4 text-[1rem] leading-[1.8] text-ink-muted max-w-[36rem] text-pretty">
                 The Starter plan is free and works without an account. Premium gives you
-                expanded access for <span className="font-medium text-ink tabular-nums">₦24,000</span>. To get Premium, you’ll create an account and contact our team.
+                expanded access for <span className="font-medium text-ink tabular-nums">â‚¦24,000</span>. To get Premium, youâ€™ll create an account and contact our team.
               </p>
             </div>
             <div className="md:col-span-5 md:flex md:justify-end md:pb-1">
@@ -461,7 +473,7 @@ export default function Home() {
               Pick one topic and start there.
             </h2>
             <p className="mt-5 text-[1.0625rem] leading-[1.8] text-ink-muted text-pretty max-w-[34rem]">
-              A good study session doesn’t have to be long. Ask one question, understand it, then practise it.
+              A good study session doesnâ€™t have to be long. Ask one question, understand it, then practise it.
             </p>
             <div className="mt-8">
               <ButtonLink href="/learn">
@@ -525,3 +537,6 @@ function SampleQuestionCard() {
     </div>
   );
 }
+
+
+

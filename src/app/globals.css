@@ -2,20 +2,20 @@
 
 :root {
   /* Base */
-  --paper: #fafaf7;
-  --paper-warm: #f3f2ec;
+  --paper: #fbfaf6;
+  --paper-warm: #f4f3ed;
   --paper-deep: #eceae2;
-  --ink: #162221;
-  --ink-muted: #4d5e5c;
-  --ink-soft: #6e7d7b;
-  --line: #dddfd9;
-  --line-strong: #bcc7c3;
+  --ink: #132120;
+  --ink-muted: #465756;
+  --ink-soft: #687776;
+  --line: #daddd8;
+  --line-strong: #b7c6c2;
 
   /* Brand accent */
-  --teal: #1f5a55;
-  --teal-deep: #164240;
-  --teal-soft: #e7efed;
-  --teal-mid: #cfe0dc;
+  --teal: #1a5c56;
+  --teal-deep: #124542;
+  --teal-soft: #e8f2f0;
+  --teal-mid: #cfe2de;
 
   /* Supporting */
   --amber: #b8791a;
@@ -26,12 +26,12 @@
   --success-soft: #e8f2ee;
 
   /* Radii */
-  --radius: 3px;
-  --radius-md: 6px;
+  --radius: 4px;
+  --radius-md: 8px;
 
   /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(22, 34, 33, 0.04), 0 4px 12px rgba(22, 34, 33, 0.03);
-  --shadow: 0 1px 2px rgba(22, 34, 33, 0.05), 0 10px 28px rgba(22, 34, 33, 0.05);
+  --shadow-sm: 0 1px 2px rgba(19, 33, 32, 0.04), 0 6px 16px rgba(19, 33, 32, 0.03);
+  --shadow: 0 1px 2px rgba(19, 33, 32, 0.05), 0 14px 36px rgba(19, 33, 32, 0.06);
 }
 
 @theme inline {
