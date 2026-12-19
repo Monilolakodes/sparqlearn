@@ -66,7 +66,7 @@ export function ContactForm() {
           <div>
             <h2 className="font-sans text-lg font-semibold text-text">Message ready to send</h2>
             <p className="mt-2 text-base leading-normal text-text-muted max-w-[36rem]">
-              This is a frontend demo, so your message wasn’t actually sent. In the live product, this form would go to the SparqLearn team and you’d get a response by email.
+              This is a frontend demo, so your message wasn’t actually sent. In the live product, this form would go to the studysparq team and you’d get a response by email.
             </p>
             <div className="mt-6 rounded-sm border border-line bg-surface px-4 py-4 text-sm text-text-muted">
               <p><span className="font-semibold text-text">Name:</span> {form.name}</p>

@@ -91,7 +91,7 @@ export default function Home() {
               Understand the <span className="pen-mark">topic</span>. Not just the answer.
             </h1>
             <p className="mt-8 max-w-[54ch] text-lg leading-normal text-text-muted text-pretty">
-              SparqLearn is a learning space for Nigerian students preparing for WAEC, JAMB and NECO.
+              studysparq is a learning space for Nigerian students preparing for WAEC, JAMB and NECO.
               Ask questions, read clear explanations and practise exam questions.
               Starter works without an account.
             </p>

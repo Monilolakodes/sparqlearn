@@ -131,7 +131,7 @@ export function TutorWorkspace() {
                 <Sparkles size={14} aria-hidden="true" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-text">SparqLearn tutor</p>
+                <p className="text-sm font-semibold text-text">studysparq tutor</p>
                 <p className="text-xs text-text-soft">AI-powered — check important answers</p>
               </div>
             </div>
@@ -266,7 +266,7 @@ export function TutorWorkspace() {
         <div className="mt-4 rounded-md border border-notice bg-notice/60 p-6">
           <p className="text-sm font-semibold text-text">About AI answers</p>
           <p className="mt-2 text-base leading-normal text-text-muted">
-            SparqLearn uses AI to explain topics. It can be wrong or incomplete. Use it to learn and practise, and confirm important answers with your teacher, textbook, or syllabus.
+            studysparq uses AI to explain topics. It can be wrong or incomplete. Use it to learn and practise, and confirm important answers with your teacher, textbook, or syllabus.
           </p>
         </div>
       </aside>

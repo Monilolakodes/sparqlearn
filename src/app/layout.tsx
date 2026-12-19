@@ -27,8 +27,8 @@ const body = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: {
-    default: "SparqLearn — Exam prep for Nigerian students",
-    template: "%s — SparqLearn",
+    default: "studysparq — Exam prep for Nigerian students",
+    template: "%s — studysparq",
   },
   description:
     "An AI-led learning space for Nigerian students. Understand topics, practise for WAEC, JAMB and NECO, and explore practicals — free to start, no account needed.",

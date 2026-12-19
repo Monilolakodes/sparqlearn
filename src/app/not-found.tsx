@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Page not found",
-  description: "The SparqLearn page you requested could not be found.",
+  description: "The studysparq page you requested could not be found.",
 };
 
 export default function NotFound() {
@@ -17,7 +17,7 @@ export default function NotFound() {
             That page is not here.
           </h1>
           <p className="mt-6 text-lg leading-normal text-text-muted text-pretty">
-            The address does not match a SparqLearn page. The links below lead to the main study areas.
+            The address does not match a studysparq page. The links below lead to the main study areas.
           </p>
         </div>
 
@@ -38,8 +38,8 @@ export default function NotFound() {
 
         <p className="mt-8 text-base leading-normal text-text-muted">
           Need help finding something? Email{" "}
-          <a href="mailto:hello@sparqlearn.com" className="font-semibold text-accent underline decoration-accent underline-offset-2 hover:text-accent-strong">
-            hello@sparqlearn.com
+          <a href="mailto:hello@studysparq.com" className="font-semibold text-accent underline decoration-accent underline-offset-2 hover:text-accent-strong">
+            hello@studysparq.com
           </a>.
         </p>
       </div>

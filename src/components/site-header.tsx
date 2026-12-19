@@ -24,7 +24,7 @@ export function SiteHeader() {
       <div className="container-page flex h-16 items-center justify-between gap-6">
         <Link href="/" className="group flex items-center gap-3 hit-area">
           <span className="font-serif text-xl font-semibold text-text">
-            SparqLearn
+            studysparq
           </span>
           <span className="hidden h-4 w-px bg-line-strong/70 sm:block" aria-hidden="true" />
           <span className="hidden text-xs text-text-soft sm:block">Study platform</span>

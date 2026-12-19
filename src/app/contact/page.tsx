@@ -5,12 +5,12 @@ import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
   title: "Help and contact",
-  description: "Get help, ask a question, or contact the SparqLearn team about Premium access.",
+  description: "Get help, ask a question, or contact the studysparq team about Premium access.",
 };
 
 const faqs = [
   {
-    q: "Do I need an account to use SparqLearn?",
+    q: "Do I need an account to use studysparq?",
     a: "No. You can use the Starter experience on the website without creating an account. An account is required for Premium access and management.",
   },
   {
@@ -41,7 +41,7 @@ export default function ContactPage() {
       <div className="bg-surface-alt/60">
         <div className="container-page py-12 md:py-16">
           <h1 className="mt-4 font-serif text-3xl text-balance max-w-[18ch]">
-            How can SparqLearn help?
+            How can studysparq help?
           </h1>
           <p className="mt-6 max-w-[38rem] text-lg leading-normal text-text-muted text-pretty">
             Ask a question, report a problem, or enquire about Premium access. You can also email the team directly.
@@ -61,8 +61,8 @@ export default function ContactPage() {
                   <p className="text-base font-semibold text-text">Email the team</p>
                   <p className="mt-1 text-base leading-normal text-text-muted">
                     For Premium access or support, email{" "}
-                    <a href="mailto:hello@sparqlearn.com" className="font-semibold text-accent underline decoration-accent underline-offset-2 hover:text-accent-strong">
-                      hello@sparqlearn.com
+                    <a href="mailto:hello@studysparq.com" className="font-semibold text-accent underline decoration-accent underline-offset-2 hover:text-accent-strong">
+                      hello@studysparq.com
                     </a>.
                   </p>
                 </div>

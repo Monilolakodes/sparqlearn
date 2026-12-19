@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Start free with no account. Premium gives expanded access for ₦24,000 — contact the SparqLearn team to get started.",
+  description: "Start free with no account. Premium gives expanded access for ₦24,000 — contact the studysparq team to get started.",
 };
 
 const rows: { feature: string; starter: string | boolean; premium: string | boolean }[] = [
@@ -34,7 +34,7 @@ export default function PricingPage() {
           </h1>
           <p className="mt-6 max-w-[40rem] text-lg leading-normal text-text-muted text-pretty">
             Use the Starter plan on the website with no account. If you want expanded access,
-            Premium is available through the SparqLearn team.
+            Premium is available through the studysparq team.
           </p>
         </div>
       </div>

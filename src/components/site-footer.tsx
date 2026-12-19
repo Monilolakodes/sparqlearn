@@ -36,16 +36,16 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
             <p className="font-serif text-xl font-semibold text-text">
-              SparqLearn
+              studysparq
             </p>
             <p className="mt-4 max-w-[30ch] text-base leading-normal text-text-muted">
               A learning space for Nigerian students preparing for WAEC, JAMB and NECO.
             </p>
             <a
-              href="mailto:hello@sparqlearn.com"
+              href="mailto:hello@studysparq.com"
               className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline decoration-accent decoration-1 underline-offset-4 hover:text-accent-strong active:text-accent-strong"
             >
-              hello@sparqlearn.com
+              hello@studysparq.com
             </a>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
@@ -69,7 +69,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-16 flex flex-col gap-3 text-xs text-text-soft md:flex-row md:items-center md:justify-between">
-          <p>© 2026 SparqLearn.</p>
+          <p>© 2026 studysparq.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
             <Link href="/contact#privacy" className="inline-flex min-h-11 items-center hover:text-text active:text-text">Privacy</Link>
             <Link href="/contact" className="inline-flex min-h-11 items-center hover:text-text active:text-text">Contact</Link>
