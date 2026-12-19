@@ -26,7 +26,7 @@ function clampMessages(input: unknown): ChatMessage[] {
   return cleaned.slice(-MAX_MESSAGES);
 }
 
-const SYSTEM_INSTRUCTION = `You are Sabi, an AI learning tutor for secondary-school students preparing for WAEC, JAMB/UTME and NECO.
+const SYSTEM_INSTRUCTION = `You are SparqLearn, an AI learning tutor for secondary-school students preparing for WAEC, JAMB/UTME and NECO.
 
 Your job is to help the student understand, not just give an answer.
 

@@ -131,7 +131,7 @@ export function TutorWorkspace() {
                 <Sparkles size={14} aria-hidden="true" />
               </div>
               <div>
-                <p className="text-[0.875rem] font-medium text-ink">Sabi tutor</p>
+                <p className="text-[0.875rem] font-medium text-ink">SparqLearn tutor</p>
                 <p className="text-[0.75rem] text-ink-soft">AI-powered - check important answers</p>
               </div>
             </div>
@@ -267,7 +267,7 @@ export function TutorWorkspace() {
         <div className="mt-4 rounded-[6px] border border-[#ead9a8] bg-amber-soft/60 p-5">
           <p className="text-[0.8125rem] font-medium text-ink">About AI answers</p>
           <p className="mt-2 text-[0.8125rem] leading-[1.7] text-ink-muted">
-            Sabi uses AI to explain topics. It can be wrong or incomplete. Use it to learn and practise, and confirm important answers with your teacher, textbook, or syllabus.
+            SparqLearn uses AI to explain topics. It can be wrong or incomplete. Use it to learn and practise, and confirm important answers with your teacher, textbook, or syllabus.
           </p>
         </div>
       </aside>

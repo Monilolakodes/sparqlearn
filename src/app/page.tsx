@@ -122,7 +122,7 @@ export default function Home() {
               <span className="block text-teal">Not just the answer.</span>
             </h1>
             <p className="mt-7 max-w-[34rem] text-[1.0625rem] leading-[1.85] text-ink-muted text-pretty">
-              Sabi is a learning space where you can ask questions, get clear explanations,
+              SparqLearn is a learning space where you can ask questions, get clear explanations,
               practise for WAEC, JAMB and NECO, and explore practicals. Free to start, no
               account needed.
             </p>

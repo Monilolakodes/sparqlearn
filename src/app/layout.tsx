@@ -24,8 +24,8 @@ const dmMono = DM_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Sabi — Learn, practise, and prepare with confidence",
-    template: "%s — Sabi",
+    default: "SparqLearn — Learn, practise, and prepare with confidence",
+    template: "%s — SparqLearn",
   },
   description:
     "An AI-led learning platform for Nigerian students. Understand topics, practise for WAEC, JAMB and NECO, and explore practicals — free to start, no account needed.",

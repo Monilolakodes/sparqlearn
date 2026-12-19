@@ -60,7 +60,7 @@ export function ContactForm() {
           <div>
             <h2 className="font-sans text-[1.125rem] font-semibold tracking-normal text-ink">Message ready to send</h2>
             <p className="mt-2 text-[0.9375rem] leading-[1.75] text-ink-muted max-w-[36rem]">
-              This is a frontend demo, so your message wasn’t actually sent. In the live product, this form would go to the Sabi team and you’d get a response by email.
+              This is a frontend demo, so your message wasn’t actually sent. In the live product, this form would go to the SparqLearn team and you’d get a response by email.
             </p>
             <div className="mt-5 rounded-[3px] border border-line bg-white px-4 py-4 text-[0.875rem] text-ink-muted">
               <p><span className="font-medium text-ink">Name:</span> {form.name}</p>

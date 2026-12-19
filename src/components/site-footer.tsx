@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 const columns = [
   {
@@ -37,7 +37,7 @@ export function SiteFooter() {
           <div className="md:col-span-4">
             <div className="flex items-center gap-3">
               <p className="font-serif text-[1.5rem] font-semibold tracking-[-0.03em] text-ink">
-                Sabi
+                SparqLearn
               </p>
               <span className="font-mono text-[0.625rem] font-medium tracking-[0.14em] uppercase text-ink-soft mt-1">
                 Study platform
@@ -72,7 +72,7 @@ export function SiteFooter() {
         </div>
         <div className="mt-14 flex flex-col gap-4 border-t border-line pt-6 text-[0.8125rem] text-ink-soft md:flex-row md:items-end md:justify-between">
           <p className="font-mono text-[0.6875rem] tracking-[0.04em] text-ink-soft">
-            &copy; 2026 Sabi. A working product name.
+            &copy; 2026 SparqLearn.
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/contact#privacy" className="hover:text-ink transition-colors duration-150">Privacy</Link>
@@ -84,3 +84,5 @@ export function SiteFooter() {
     </footer>
   );
 }
+
+

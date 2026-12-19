@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Mail } from "lucide-react";
 import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
   title: "Help and contact",
-  description: "Get help, ask a question, or contact the team about Premium access.",
+  description: "Get help, ask a question, or contact the SparqLearn team about Premium access.",
 };
 
 const faqs = [
   {
-    q: "Do I need an account to use Sabi?",
+    q: "Do I need an account to use SparqLearn?",
     a: "No. You can use the Starter experience on the website without creating an account. An account is required if you want Premium access so we can activate and manage it.",
   },
   {
@@ -44,7 +45,7 @@ export default function ContactPage() {
             How can we help?
           </h1>
           <p className="mt-5 max-w-[38rem] text-[1.0625rem] leading-[1.8] text-ink-muted text-pretty">
-            Ask a question, report a problem, or contact us about Premium access.
+            Ask a question, report a problem, or contact us about Premium access. You can also email us directly.
           </p>
         </div>
       </div>
@@ -52,6 +53,22 @@ export default function ContactPage() {
       <div className="container-page py-10 md:py-12">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
+            <div className="mb-6 rounded-[6px] border border-line bg-white p-5">
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[6px] bg-teal-soft text-teal">
+                  <Mail size={16} aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-[0.9375rem] font-medium text-ink">Email the team</p>
+                  <p className="mt-1 text-[0.875rem] leading-[1.7] text-ink-muted">
+                    For Premium access or support, email{" "}
+                    <a href="mailto:hello@sparqlearn.com" className="font-medium text-teal underline decoration-[#b9d0cc] underline-offset-2 hover:text-teal-deep">
+                      hello@sparqlearn.com
+                    </a>.
+                  </p>
+                </div>
+              </div>
+            </div>
             <Suspense fallback={<p className="text-[0.9375rem] text-ink-muted">Loading form…</p>}>
               <ContactForm />
             </Suspense>

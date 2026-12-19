@@ -22,9 +22,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-paper/92 backdrop-blur-md">
       <div className="container-page flex h-[4.25rem] items-center justify-between gap-6">
-        <Link href="/" className="flex items-center gap-3 group" aria-label="Sabi home">
+        <Link href="/" className="flex items-center gap-3 group" aria-label="SparqLearn home">
           <span className="font-serif text-[1.5rem] font-semibold tracking-[-0.03em] text-ink">
-            Sabi
+            SparqLearn
           </span>
           <span className="hidden h-4 w-px bg-line-strong/70 sm:block" aria-hidden="true" />
           <span className="hidden font-mono text-[0.625rem] font-medium tracking-[0.14em] uppercase text-ink-soft sm:block">
