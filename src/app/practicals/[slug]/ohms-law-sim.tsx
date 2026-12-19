@@ -14,7 +14,7 @@ export function OhmsLawSim() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-[8px] border border-line-strong bg-white p-5 sm:p-6">
+      <div className="rounded-[6px] border border-line-strong bg-white p-5 sm:p-6">
         <p className="text-[0.875rem] font-medium text-ink">Circuit controls</p>
         <p className="mt-1 text-[0.875rem] leading-[1.65] text-ink-muted">
           Adjust the voltage and resistance. The current updates using <span className="font-mono text-[0.8125rem]">I = V / R</span>.
@@ -70,12 +70,12 @@ export function OhmsLawSim() {
       </div>
 
       {/* Visual */}
-      <div className="rounded-[8px] border border-line bg-paper-warm p-5 sm:p-6">
+      <div className="rounded-[6px] border border-line bg-paper-warm p-5 sm:p-6">
         <div className="flex items-baseline justify-between gap-4">
           <p className="text-[0.875rem] font-medium text-ink">Current flow</p>
           <p className="font-mono text-[0.8125rem] text-ink-muted tabular-nums">I = {voltage.toFixed(1)} / {resistance.toFixed(1)} = {current.toFixed(2)} A</p>
         </div>
-        <div className="mt-4 h-10 w-full rounded-[4px] border border-line bg-white overflow-hidden">
+        <div className="mt-4 h-10 w-full rounded-[3px] border border-line bg-white overflow-hidden">
           <div
             className="h-full bg-teal transition-[width] duration-200 ease-out"
             style={{ width: `${pct}%` }}
@@ -95,7 +95,7 @@ export function OhmsLawSim() {
       </div>
 
       {/* Observation table */}
-      <div className="rounded-[8px] border border-line bg-white p-5 sm:p-6">
+      <div className="rounded-[6px] border border-line bg-white p-5 sm:p-6">
         <p className="text-[0.875rem] font-medium text-ink">What to notice</p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-[0.875rem] text-left border-collapse min-w-[320px]">

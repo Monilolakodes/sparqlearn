@@ -84,28 +84,37 @@ const howItWorks = [
 ];
 
 export default function Home() {
-  const featuredTopics = subjects.flatMap((s) =>
-    s.topics.slice(0, 1).map((t) => ({ ...t, subject: s.name, subjectSlug: s.slug }))
-  ).slice(0, 4);
+  const featuredTopics = subjects
+    .flatMap((s) => s.topics.slice(0, 1).map((t) => ({ ...t, subject: s.name, subjectSlug: s.slug })))
+    .slice(0, 4);
 
   return (
     <div>
       {/* Hero */}
-      <section className="border-b border-line bg-paper">
-        <div className="container-page grid gap-10 py-16 md:grid-cols-12 md:gap-8 md:py-24">
+      <section className="relative overflow-hidden border-b border-line bg-paper">
+        <div
+          className="pointer-events-none absolute inset-0"
+          aria-hidden="true"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 55% at 78% 20%, rgba(31, 90, 85, 0.10) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 10% 80%, rgba(184, 121, 26, 0.06) 0%, transparent 70%)",
+          }}
+        />
+        <div className="container-page relative grid gap-12 py-16 md:grid-cols-12 md:gap-10 md:py-24 lg:py-28">
           <div className="md:col-span-7">
-            <p className="text-[0.8125rem] font-medium tracking-[0.04em] text-teal">
+            <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">
               For secondary school and exam preparation
             </p>
-            <h1 className="mt-5 max-w-[14ch] font-serif text-[2.5rem] leading-[1.08] tracking-[-0.02em] text-ink sm:text-[3.25rem] md:text-[3.75rem] text-balance">
-              Understand the topic. Not just the answer.
+            <h1 className="mt-6 max-w-[12ch] font-serif text-[2.75rem] leading-[1.06] tracking-[-0.03em] text-ink sm:text-[3.5rem] md:text-[4.25rem] text-balance">
+              Understand the topic.
+              <span className="text-ink-muted"> Not just the answer.</span>
             </h1>
-            <p className="mt-6 max-w-[36rem] text-[1.0625rem] leading-[1.75] text-ink-muted text-pretty">
+            <p className="mt-7 max-w-[34rem] text-[1.0625rem] leading-[1.8] text-ink-muted text-pretty">
               Sabi is a learning space where you can ask questions, get clear explanations,
               practise for WAEC, JAMB and NECO, and explore practicals. Free to start, no
               account needed.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <ButtonLink href="/learn" className="w-full sm:w-auto">
                 Start learning free
                 <ArrowRight size={16} aria-hidden="true" />
@@ -114,15 +123,30 @@ export default function Home() {
                 Browse exam questions
               </ButtonLink>
             </div>
-            <p className="mt-5 text-[0.8125rem] text-ink-soft">
-              No sign-up for the free tier. Premium is available by enquiry.
-            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8125rem] text-ink-soft">
+              <span className="flex items-center gap-2">
+                <span className="size-1 rounded-full bg-teal" aria-hidden="true" />
+                No sign-up for Starter
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="size-1 rounded-full bg-teal" aria-hidden="true" />
+                WAEC, JAMB &amp; NECO
+              </span>
+            </div>
           </div>
 
-          <div className="md:col-span-5 md:pt-6">
-            <div className="rounded-[8px] border border-line-strong bg-white p-5 sm:p-6">
-              <p className="text-[0.8125rem] font-medium text-ink-muted">Try asking</p>
-              <div className="mt-4 space-y-2">
+          <div className="md:col-span-5 md:pt-4">
+            <div className="rounded-[6px] border border-line-strong bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(22,34,33,0.04),0_12px_32px_rgba(22,34,33,0.04)]">
+              <div className="flex items-center justify-between gap-4">
+                <p className="font-mono text-[0.6875rem] font-medium tracking-[0.1em] uppercase text-ink-soft">
+                  Try asking the tutor
+                </p>
+                <span className="inline-flex items-center gap-1.5 rounded-[3px] bg-teal-soft px-2 py-1 text-[0.6875rem] font-medium text-teal">
+                  <span className="size-1.5 rounded-full bg-[#3a9a7a]" aria-hidden="true" />
+                  Ready
+                </span>
+              </div>
+              <div className="mt-5 space-y-2.5">
                 {[
                   "Explain photosynthesis like I’m in SS2",
                   "How do I solve quadratic equations?",
@@ -131,9 +155,9 @@ export default function Home() {
                   <Link
                     key={q}
                     href={`/learn?q=${encodeURIComponent(q)}`}
-                    className="group flex items-start justify-between gap-4 rounded-[4px] border border-line bg-paper px-4 py-3 text-[0.9375rem] text-ink transition-colors duration-150 hover:border-line-strong hover:bg-paper-warm"
+                    className="group flex items-start justify-between gap-4 rounded-[3px] border border-line bg-[#fbfbf8] px-4 py-3.5 text-[0.9375rem] text-ink transition-[border-color,background-color] duration-150 hover:border-line-strong hover:bg-white"
                   >
-                    <span className="leading-snug">{q}</span>
+                    <span className="leading-[1.55]">{q}</span>
                     <ArrowRight
                       size={16}
                       className="mt-0.5 shrink-0 text-ink-soft transition-transform duration-150 group-hover:translate-x-0.5"
@@ -142,12 +166,12 @@ export default function Home() {
                   </Link>
                 ))}
               </div>
-              <div className="mt-5 flex items-center gap-3 border-t border-line pt-4">
-                <div className="flex size-8 items-center justify-center rounded-full bg-teal-soft text-teal">
+              <div className="mt-5 flex items-start gap-3 border-t border-line pt-5">
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-[3px] bg-teal-soft text-teal">
                   <MessageCircle size={16} aria-hidden="true" />
                 </div>
-                <p className="text-[0.8125rem] leading-relaxed text-ink-muted">
-                  The tutor explains step by step and asks follow-up questions.
+                <p className="text-[0.8125rem] leading-[1.7] text-ink-muted">
+                  The tutor explains step by step, gives worked examples, and asks follow-up questions.
                 </p>
               </div>
             </div>
@@ -156,41 +180,43 @@ export default function Home() {
       </section>
 
       {/* Trust strip */}
-      <div className="border-b border-line bg-paper-warm">
-        <div className="container-page flex flex-wrap gap-x-8 gap-y-3 py-4 text-[0.8125rem] text-ink-muted">
-          <span className="flex items-center gap-2">
-            <span className="inline-block size-1.5 rounded-full bg-teal" aria-hidden="true" />
-            Free to start
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="inline-block size-1.5 rounded-full bg-teal" aria-hidden="true" />
-            No account needed for Starter
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="inline-block size-1.5 rounded-full bg-teal" aria-hidden="true" />
-            Built around WAEC, JAMB &amp; NECO
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="inline-block size-1.5 rounded-full bg-amber" aria-hidden="true" />
-            Practice questions are labelled by source
-          </span>
+      <div className="border-b border-line bg-paper-warm/70">
+        <div className="container-page flex flex-wrap gap-x-8 gap-y-3 py-4">
+          {[
+            { text: "Free to start", tone: "teal" as const },
+            { text: "No account needed for Starter", tone: "teal" as const },
+            { text: "Built around WAEC, JAMB & NECO", tone: "teal" as const },
+            { text: "Practice questions labelled by source", tone: "amber" as const },
+          ].map((item) => (
+            <span key={item.text} className="flex items-center gap-2.5 text-[0.8125rem] text-ink-muted">
+              <span
+                className={`inline-block size-1.5 rounded-full ${item.tone === "amber" ? "bg-amber" : "bg-teal"}`}
+                aria-hidden="true"
+              />
+              {item.text}
+            </span>
+          ))}
         </div>
       </div>
 
       {/* What you can do */}
       <section className="section-pad border-b border-line">
         <div className="container-page">
-          <div className="max-w-[40rem]">
-            <p className="text-[0.8125rem] font-medium tracking-[0.04em] text-teal">
-              What you can do here
-            </p>
-            <h2 className="mt-3 font-serif text-[1.75rem] leading-[1.15] tracking-[-0.015em] sm:text-[2.125rem] text-balance">
-              One place to learn, practise, and prepare.
-            </h2>
-            <p className="mt-4 text-[1.0625rem] leading-[1.75] text-ink-muted max-w-[38rem] text-pretty">
-              Each part is built around a real study task — understanding a topic, working
-              through exam questions, or testing an idea in a practical.
-            </p>
+          <div className="grid gap-6 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-7">
+              <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">
+                What you can do here
+              </p>
+              <h2 className="mt-4 font-serif text-[2rem] leading-[1.12] tracking-[-0.02em] sm:text-[2.5rem] text-balance max-w-[14ch]">
+                One place to learn, practise, and prepare.
+              </h2>
+            </div>
+            <div className="md:col-span-5">
+              <p className="text-[1rem] leading-[1.8] text-ink-muted max-w-[34rem] text-pretty md:pb-1">
+                Each part is built around a real study task — understanding a topic, working
+                through exam questions, or testing an idea in a practical.
+              </p>
+            </div>
           </div>
 
           <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
@@ -203,18 +229,18 @@ export default function Home() {
                   className="group flex flex-col bg-paper p-6 transition-colors duration-150 hover:bg-white"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex size-10 items-center justify-center rounded-[6px] bg-teal-soft text-teal">
-                      <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
+                    <div className="flex size-10 items-center justify-center rounded-[3px] border border-line bg-white text-teal group-hover:border-[#c8d8d5] group-hover:bg-teal-soft transition-colors duration-150">
+                      <Icon size={19} strokeWidth={1.5} aria-hidden="true" />
                     </div>
-                    <span className="text-[0.75rem] text-ink-soft">{p.note}</span>
+                    <span className="font-mono text-[0.625rem] tracking-[0.04em] text-ink-soft uppercase">{p.note}</span>
                   </div>
-                  <h3 className="mt-5 font-sans text-[1.0625rem] font-semibold tracking-normal text-ink">
+                  <h3 className="mt-6 font-sans text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink">
                     {p.title}
                   </h3>
-                  <p className="mt-2 text-[0.9375rem] leading-[1.7] text-ink-muted">
+                  <p className="mt-2 text-[0.9375rem] leading-[1.75] text-ink-muted">
                     {p.description}
                   </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-teal">
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-teal">
                     Open
                     <ArrowRight size={14} className="transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
@@ -226,17 +252,17 @@ export default function Home() {
       </section>
 
       {/* How it works */}
-      <section className="section-pad border-b border-line bg-paper-warm">
+      <section className="section-pad border-b border-line bg-paper-warm/60">
         <div className="container-page">
           <div className="grid gap-10 md:grid-cols-12 md:gap-12">
             <div className="md:col-span-4">
-              <p className="text-[0.8125rem] font-medium tracking-[0.04em] text-teal">
+              <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">
                 How it works
               </p>
-              <h2 className="mt-3 font-serif text-[1.75rem] leading-[1.2] tracking-[-0.015em] sm:text-[2rem] text-balance">
+              <h2 className="mt-4 font-serif text-[2rem] leading-[1.15] tracking-[-0.02em] sm:text-[2.25rem] text-balance">
                 A simple study loop.
               </h2>
-              <p className="mt-4 text-[1rem] leading-[1.75] text-ink-muted text-pretty">
+              <p className="mt-4 text-[1rem] leading-[1.8] text-ink-muted text-pretty">
                 You don’t need to set up a classroom or a timetable. Start with one question.
               </p>
             </div>
@@ -245,16 +271,16 @@ export default function Home() {
                 {howItWorks.map((item, i) => (
                   <li
                     key={item.step}
-                    className={cnRow("flex gap-5 py-6", i !== 0 && "border-t border-line")}
+                    className={`flex gap-6 py-7 ${i !== 0 ? "border-t border-line" : ""}`}
                   >
-                    <span className="font-mono text-[0.8125rem] text-teal tabular-nums pt-1">
+                    <span className="font-mono text-[0.75rem] tracking-[0.06em] text-teal tabular-nums pt-1">
                       {item.step}
                     </span>
                     <div>
-                      <h3 className="font-sans text-[1.0625rem] font-semibold tracking-normal text-ink">
+                      <h3 className="font-sans text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink">
                         {item.title}
                       </h3>
-                      <p className="mt-2 text-[0.9375rem] leading-[1.7] text-ink-muted max-w-[34rem]">
+                      <p className="mt-2 text-[0.9375rem] leading-[1.75] text-ink-muted max-w-[36rem]">
                         {item.description}
                       </p>
                     </div>
@@ -271,14 +297,14 @@ export default function Home() {
         <div className="container-page">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[0.8125rem] font-medium tracking-[0.04em] text-teal">
+              <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">
                 Subjects and topics
               </p>
-              <h2 className="mt-3 font-serif text-[1.75rem] leading-[1.2] tracking-[-0.015em] sm:text-[2rem] text-balance">
+              <h2 className="mt-4 font-serif text-[2rem] leading-[1.15] tracking-[-0.02em] sm:text-[2.25rem] text-balance">
                 Start with what you’re studying.
               </h2>
             </div>
-            <Link href="/topics" className="inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-teal hover:text-teal-deep">
+            <Link href="/topics" className="inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-teal hover:text-teal-deep transition-colors duration-150">
               See all subjects <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
@@ -287,18 +313,18 @@ export default function Home() {
               <Link
                 key={`${t.subjectSlug}-${t.slug}`}
                 href={`/topics/${t.subjectSlug}/${t.slug}`}
-                className="group rounded-[6px] border border-line bg-white p-5 transition-colors duration-150 hover:border-line-strong"
+                className="group rounded-[6px] border border-line bg-white p-5 transition-[border-color,box-shadow] duration-150 hover:border-line-strong hover:shadow-[0_1px_2px_rgba(22,34,33,0.04),0_8px_20px_rgba(22,34,33,0.03)]"
               >
-                <p className="text-[0.75rem] font-medium tracking-[0.02em] text-ink-soft uppercase">
+                <p className="font-mono text-[0.625rem] font-medium tracking-[0.1em] text-ink-soft uppercase">
                   {t.subject}
                 </p>
-                <h3 className="mt-3 font-sans text-[1rem] font-semibold leading-snug tracking-normal text-ink">
+                <h3 className="mt-3 font-sans text-[1rem] font-semibold leading-snug tracking-[-0.01em] text-ink">
                   {t.title}
                 </h3>
-                <p className="mt-2 text-[0.875rem] leading-[1.65] text-ink-muted">
+                <p className="mt-2 text-[0.875rem] leading-[1.7] text-ink-muted">
                   {t.summary}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-[0.8125rem] font-medium text-teal">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-teal">
                   Study this topic
                   <ArrowRight size={13} className="transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
@@ -309,24 +335,24 @@ export default function Home() {
       </section>
 
       {/* Exam + sample question */}
-      <section className="section-pad border-b border-line bg-[#f3f5f4]">
+      <section className="section-pad border-b border-line bg-[#f1f4f3]">
         <div className="container-page grid gap-10 md:grid-cols-12 md:gap-12 items-start">
           <div className="md:col-span-5">
-            <p className="text-[0.8125rem] font-medium tracking-[0.04em] text-teal">
+            <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">
               Exam preparation
             </p>
-            <h2 className="mt-3 font-serif text-[1.75rem] leading-[1.2] tracking-[-0.015em] sm:text-[2rem] text-balance">
+            <h2 className="mt-4 font-serif text-[2rem] leading-[1.15] tracking-[-0.02em] sm:text-[2.25rem] text-balance">
               Practise the way the exam asks.
             </h2>
-            <p className="mt-4 text-[1rem] leading-[1.75] text-ink-muted text-pretty">
+            <p className="mt-4 text-[1rem] leading-[1.8] text-ink-muted text-pretty">
               Work through questions by subject and exam type. After each answer you see a
               plain explanation — so a wrong answer becomes something you understand.
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mt-7 flex flex-wrap gap-2">
               {["WAEC", "JAMB / UTME", "NECO"].map((exam) => (
                 <span
                   key={exam}
-                  className="inline-flex items-center rounded-[4px] border border-line-strong bg-white px-3 py-1.5 text-[0.8125rem] font-medium text-ink"
+                  className="inline-flex items-center rounded-[3px] border border-line-strong bg-white/70 px-3 py-1.5 font-mono text-[0.6875rem] font-medium tracking-[0.04em] text-ink-muted"
                 >
                   {exam}
                 </span>
@@ -338,7 +364,7 @@ export default function Home() {
                 <ArrowRight size={15} aria-hidden="true" />
               </ButtonLink>
             </div>
-            <p className="mt-4 text-[0.8125rem] leading-relaxed text-ink-soft max-w-[30rem]">
+            <p className="mt-5 text-[0.8125rem] leading-[1.75] text-ink-soft max-w-[30rem]">
               Practice questions are clearly labelled. Verified past questions will show their source and year.
             </p>
           </div>
@@ -353,17 +379,17 @@ export default function Home() {
         <div className="container-page">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-[36rem]">
-              <p className="text-[0.8125rem] font-medium tracking-[0.04em] text-teal">
+              <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">
                 Virtual practicals
               </p>
-              <h2 className="mt-3 font-serif text-[1.75rem] leading-[1.2] tracking-[-0.015em] sm:text-[2rem] text-balance">
+              <h2 className="mt-4 font-serif text-[2rem] leading-[1.15] tracking-[-0.02em] sm:text-[2.25rem] text-balance">
                 Try the experiment, see the idea.
               </h2>
-              <p className="mt-4 text-[1rem] leading-[1.75] text-ink-muted text-pretty">
+              <p className="mt-4 text-[1rem] leading-[1.8] text-ink-muted text-pretty">
                 Change the variables, watch the result, and read what it means. Simulations are digital models — useful for learning, not a replacement for every real lab.
               </p>
             </div>
-            <Link href="/practicals" className="inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-teal hover:text-teal-deep shrink-0">
+            <Link href="/practicals" className="inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-teal hover:text-teal-deep shrink-0 transition-colors duration-150">
               All practicals <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
@@ -372,19 +398,19 @@ export default function Home() {
               <Link
                 key={sim.slug}
                 href={`/practicals/${sim.slug}`}
-                className="group rounded-[6px] border border-line bg-white p-6 transition-colors duration-150 hover:border-line-strong"
+                className="group rounded-[6px] border border-line bg-white p-6 transition-[border-color,box-shadow] duration-150 hover:border-line-strong hover:shadow-[0_1px_2px_rgba(22,34,33,0.04),0_8px_20px_rgba(22,34,33,0.03)]"
               >
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-[0.75rem] font-medium tracking-[0.02em] text-ink-soft uppercase">{sim.subject}</span>
-                  <span className="text-[0.75rem] text-ink-soft">{sim.duration}</span>
+                  <span className="font-mono text-[0.625rem] font-medium tracking-[0.1em] text-ink-soft uppercase">{sim.subject}</span>
+                  <span className="font-mono text-[0.6875rem] text-ink-soft tabular-nums">{sim.duration}</span>
                 </div>
-                <h3 className="mt-3 font-sans text-[1.0625rem] font-semibold tracking-normal text-ink">
+                <h3 className="mt-4 font-sans text-[1.0625rem] font-semibold tracking-[-0.01em] text-ink">
                   {sim.title}
                 </h3>
-                <p className="mt-2 text-[0.9375rem] leading-[1.7] text-ink-muted">
+                <p className="mt-2 text-[0.9375rem] leading-[1.75] text-ink-muted max-w-[34rem]">
                   {sim.objective}
                 </p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-teal">
+                <span className="mt-6 inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-teal">
                   Open simulation
                   <ArrowRight size={14} className="transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
@@ -395,23 +421,23 @@ export default function Home() {
       </section>
 
       {/* Pricing teaser */}
-      <section className="section-pad border-b border-line bg-paper-warm">
+      <section className="section-pad border-b border-line bg-paper-warm/60">
         <div className="container-page">
-          <div className="grid gap-8 rounded-[8px] border border-line bg-white p-6 sm:p-8 md:grid-cols-12 md:items-center md:gap-10">
+          <div className="grid gap-8 rounded-[6px] border border-line bg-white p-6 sm:p-8 md:grid-cols-12 md:items-end md:gap-10">
             <div className="md:col-span-7">
-              <p className="text-[0.8125rem] font-medium tracking-[0.04em] text-teal">
+              <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">
                 Pricing
               </p>
-              <h2 className="mt-3 font-serif text-[1.75rem] leading-[1.2] tracking-[-0.015em] sm:text-[2rem] text-balance">
+              <h2 className="mt-4 font-serif text-[2rem] leading-[1.15] tracking-[-0.02em] sm:text-[2.25rem] text-balance">
                 Start free. Go further when you’re ready.
               </h2>
-              <p className="mt-4 text-[1rem] leading-[1.75] text-ink-muted max-w-[36rem] text-pretty">
+              <p className="mt-4 text-[1rem] leading-[1.8] text-ink-muted max-w-[36rem] text-pretty">
                 The Starter plan is free and works without an account. Premium gives you
                 expanded access for <span className="font-medium text-ink tabular-nums">₦24,000</span>. To get Premium, you’ll create an account and contact our team.
               </p>
             </div>
-            <div className="md:col-span-5 md:flex md:justify-end">
-              <div className="flex flex-col gap-3 sm:flex-row md:flex-col md:items-stretch">
+            <div className="md:col-span-5 md:flex md:justify-end md:pb-1">
+              <div className="flex flex-col gap-3 sm:flex-row md:flex-col md:items-stretch md:min-w-[220px]">
                 <ButtonLink href="/pricing" className="justify-center">
                   See plans
                 </ButtonLink>
@@ -427,11 +453,14 @@ export default function Home() {
       {/* Final CTA */}
       <section className="section-pad">
         <div className="container-page">
-          <div className="max-w-[38rem]">
-            <h2 className="font-serif text-[1.75rem] leading-[1.2] tracking-[-0.015em] sm:text-[2.125rem] text-balance">
+          <div className="max-w-[40rem]">
+            <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">
+              Get started
+            </p>
+            <h2 className="mt-4 font-serif text-[2rem] leading-[1.15] tracking-[-0.02em] sm:text-[2.75rem] text-balance">
               Pick one topic and start there.
             </h2>
-            <p className="mt-4 text-[1.0625rem] leading-[1.75] text-ink-muted text-pretty">
+            <p className="mt-5 text-[1.0625rem] leading-[1.8] text-ink-muted text-pretty max-w-[34rem]">
               A good study session doesn’t have to be long. Ask one question, understand it, then practise it.
             </p>
             <div className="mt-8">
@@ -447,54 +476,49 @@ export default function Home() {
   );
 }
 
-function cnRow(...classes: (string | false | undefined)[]) {
-  return classes.filter(Boolean).join(" ");
-}
-
 function SampleQuestionCard() {
   const q = sampleQuestions[0];
   return (
-    <div className="rounded-[8px] border border-line-strong bg-white p-5 sm:p-6">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.75rem]">
-        <span className="font-medium text-ink">{q.exam}</span>
-        <span className="text-ink-soft" aria-hidden="true">/</span>
-        <span className="text-ink-muted">{q.subject}</span>
-        <span className="text-ink-soft" aria-hidden="true">/</span>
-        <span className="text-ink-muted">{q.topic}</span>
-        <span className="ml-auto inline-flex items-center rounded-[3px] bg-amber-soft px-2 py-0.5 font-medium text-[#7a5a12]">
+    <div className="rounded-[6px] border border-line-strong bg-white p-5 sm:p-7 shadow-[0_1px_2px_rgba(22,34,33,0.04),0_12px_32px_rgba(22,34,33,0.04)]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span className="font-mono text-[0.6875rem] font-medium tracking-[0.06em] text-ink uppercase">{q.exam}</span>
+        <span className="text-ink-soft/60" aria-hidden="true">/</span>
+        <span className="text-[0.8125rem] text-ink-muted">{q.subject}</span>
+        <span className="text-ink-soft/60" aria-hidden="true">/</span>
+        <span className="text-[0.8125rem] text-ink-muted">{q.topic}</span>
+        <span className="ml-auto inline-flex items-center rounded-[3px] border border-[#ead9a8] bg-amber-soft px-2 py-1 font-mono text-[0.625rem] font-medium tracking-[0.04em] text-[#7a5a12] uppercase">
           Practice question
         </span>
       </div>
-      <p className="mt-5 text-[1.0625rem] leading-[1.7] text-ink font-medium">
+      <p className="mt-6 text-[1.125rem] leading-[1.75] text-ink font-medium max-w-[38rem]">
         {q.text}
       </p>
-      <ul className="mt-5 space-y-2">
+      <ul className="mt-6 space-y-2.5">
         {q.options.map((opt, i) => {
           const isCorrect = i === q.answer;
           return (
             <li
               key={opt}
-              className={cnRow(
-                "flex items-start gap-3 rounded-[4px] border px-4 py-3 text-[0.9375rem]",
+              className={`flex items-start gap-3 rounded-[3px] border px-4 py-3.5 text-[0.9375rem] ${
                 isCorrect
                   ? "border-[#b9d7cb] bg-success-soft text-ink"
-                  : "border-line bg-paper text-ink-muted"
-              )}
+                  : "border-line bg-[#fbfbf8] text-ink-muted"
+              }`}
             >
-              <span className={cnRow("font-mono text-[0.8125rem] tabular-nums pt-0.5", isCorrect ? "text-success" : "text-ink-soft")}>
+              <span className={`font-mono text-[0.75rem] tabular-nums pt-0.5 ${isCorrect ? "text-success" : "text-ink-soft"}`}>
                 {String.fromCharCode(65 + i)}.
               </span>
-              <span className="leading-snug">{opt}</span>
+              <span className="leading-snug flex-1">{opt}</span>
               {isCorrect && (
-                <span className="ml-auto text-[0.75rem] font-medium text-success shrink-0">Correct answer</span>
+                <span className="text-[0.6875rem] font-medium tracking-[0.02em] text-success shrink-0 pt-0.5">Correct answer</span>
               )}
             </li>
           );
         })}
       </ul>
-      <div className="mt-5 rounded-[4px] border border-line bg-paper-warm px-4 py-4">
-        <p className="text-[0.8125rem] font-medium text-ink">Why this is correct</p>
-        <p className="mt-2 text-[0.9375rem] leading-[1.7] text-ink-muted">
+      <div className="mt-5 rounded-[3px] border border-line bg-paper-warm/70 px-5 py-4">
+        <p className="font-mono text-[0.625rem] font-medium tracking-[0.1em] uppercase text-ink-soft">Why this is correct</p>
+        <p className="mt-2.5 text-[0.9375rem] leading-[1.75] text-ink-muted">
           {q.explanation}
         </p>
       </div>

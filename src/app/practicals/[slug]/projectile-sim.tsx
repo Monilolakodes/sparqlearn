@@ -48,7 +48,7 @@ export function ProjectileSim() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-[8px] border border-line-strong bg-white p-5 sm:p-6">
+      <div className="rounded-[6px] border border-line-strong bg-white p-5 sm:p-6">
         <p className="text-[0.875rem] font-medium text-ink">Launch controls</p>
         <p className="mt-1 text-[0.875rem] leading-[1.65] text-ink-muted">
           Change the angle and speed, then watch the path of the projectile.
@@ -101,7 +101,7 @@ export function ProjectileSim() {
         <Reading label="Time of flight" value={result.time.toFixed(2)} unit="s" note="Total air time" />
       </div>
 
-      <div className="rounded-[8px] border border-line bg-white p-4 sm:p-5">
+      <div className="rounded-[6px] border border-line bg-white p-4 sm:p-5">
         <p className="text-[0.875rem] font-medium text-ink mb-3">Flight path</p>
         <div className="w-full overflow-x-auto">
           <svg viewBox={`0 0 ${viewW} ${viewH}`} className="w-full min-w-[320px] h-auto" role="img" aria-label={`Projectile path: range ${result.range.toFixed(1)} metres, max height ${result.height.toFixed(1)} metres`}>

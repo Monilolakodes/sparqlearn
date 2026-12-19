@@ -73,7 +73,7 @@ export function PracticeWorkspace() {
     return (
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <div className="rounded-[8px] border border-line-strong bg-white p-6 sm:p-7">
+          <div className="rounded-[6px] border border-line-strong bg-white p-6 sm:p-7">
             <p className="text-[0.875rem] font-medium text-ink">Set up a practice session</p>
             <p className="mt-2 text-[0.9375rem] leading-[1.7] text-ink-muted">
               Pick a subject and topic, then work through the questions one by one.
@@ -85,7 +85,7 @@ export function PracticeWorkspace() {
                   id="p-subject"
                   value={subject}
                   onChange={(e) => { setSubject(e.target.value); setTopic("All topics"); }}
-                  className="w-full rounded-[4px] border border-line-strong bg-paper px-3 py-2.5 text-[16px] sm:text-[0.9375rem] text-ink focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal"
+                  className="w-full rounded-[3px] border border-line-strong bg-paper px-3 py-2.5 text-[16px] sm:text-[0.9375rem] text-ink focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal"
                 >
                   {subjects.map((s) => <option key={s} value={s}>{s}</option>)}
                 </select>
@@ -96,7 +96,7 @@ export function PracticeWorkspace() {
                   id="p-topic"
                   value={safeTopic}
                   onChange={(e) => setTopic(e.target.value)}
-                  className="w-full rounded-[4px] border border-line-strong bg-paper px-3 py-2.5 text-[16px] sm:text-[0.9375rem] text-ink focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal"
+                  className="w-full rounded-[3px] border border-line-strong bg-paper px-3 py-2.5 text-[16px] sm:text-[0.9375rem] text-ink focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal"
                 >
                   {topicsForSubject.map((t) => <option key={t} value={t}>{t}</option>)}
                 </select>
@@ -107,7 +107,7 @@ export function PracticeWorkspace() {
                 type="button"
                 onClick={start}
                 disabled={questions.length === 0}
-                className="inline-flex items-center gap-2 rounded-[4px] bg-teal px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none"
+                className="inline-flex items-center gap-2 rounded-[3px] bg-teal px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none"
               >
                 Start practice
                 <ArrowRight size={16} aria-hidden="true" />
@@ -122,7 +122,7 @@ export function PracticeWorkspace() {
           </div>
         </div>
         <aside className="lg:col-span-5">
-          <div className="rounded-[8px] border border-line bg-paper-warm p-5">
+          <div className="rounded-[6px] border border-line bg-paper-warm p-5">
             <p className="text-[0.875rem] font-medium text-ink">How practice works</p>
             <ul className="mt-3 space-y-2.5 text-[0.875rem] leading-[1.65] text-ink-muted">
               <li className="flex gap-2"><span className="text-teal mt-0.5">•</span><span>Answer one question at a time.</span></li>
@@ -142,9 +142,9 @@ export function PracticeWorkspace() {
     const percent = questions.length ? Math.round((correctCount / questions.length) * 100) : 0;
     return (
       <div className="max-w-[44rem]">
-        <div className="rounded-[8px] border border-line-strong bg-white p-6 sm:p-8">
-          <p className="text-[0.8125rem] font-medium tracking-[0.04em] text-teal">Session complete</p>
-          <h2 className="mt-3 font-serif text-[1.75rem] tracking-[-0.01em] text-ink">Your results</h2>
+        <div className="rounded-[6px] border border-line-strong bg-white p-6 sm:p-8">
+          <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">Session complete</p>
+          <h2 className="mt-4 font-serif text-[1.75rem] tracking-[-0.01em] text-ink">Your results</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <Stat label="Score" value={`${correctCount}/${questions.length}`} />
             <Stat label="Accuracy" value={`${percent}%`} />
@@ -182,18 +182,18 @@ export function PracticeWorkspace() {
             <button
               type="button"
               onClick={start}
-              className="inline-flex items-center gap-2 rounded-[4px] bg-teal px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150"
+              className="inline-flex items-center gap-2 rounded-[3px] bg-teal px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150"
             >
               <RotateCcw size={15} aria-hidden="true" /> Try again
             </button>
             <button
               type="button"
               onClick={restart}
-              className="inline-flex items-center gap-2 rounded-[4px] border border-line-strong px-5 py-2.5 text-[0.9375rem] font-medium text-ink hover:bg-paper-warm transition-colors duration-150"
+              className="inline-flex items-center gap-2 rounded-[3px] border border-line-strong px-5 py-2.5 text-[0.9375rem] font-medium text-ink hover:bg-paper-warm transition-colors duration-150"
             >
               Change topic
             </button>
-            <Link href="/topics" className="inline-flex items-center gap-2 rounded-[4px] px-4 py-2.5 text-[0.9375rem] font-medium text-teal hover:text-teal-deep">
+            <Link href="/topics" className="inline-flex items-center gap-2 rounded-[3px] px-4 py-2.5 text-[0.9375rem] font-medium text-teal hover:text-teal-deep">
               Go to topics
             </Link>
           </div>
@@ -211,7 +211,7 @@ export function PracticeWorkspace() {
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
       <div className="lg:col-span-8">
-        <div className="rounded-[8px] border border-line-strong bg-white p-5 sm:p-7">
+        <div className="rounded-[6px] border border-line-strong bg-white p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-[0.8125rem] text-ink-muted">
               Question <span className="font-mono tabular-nums text-ink">{index + 1}</span> of <span className="font-mono tabular-nums text-ink">{questions.length}</span>
@@ -240,7 +240,7 @@ export function PracticeWorkspace() {
                   <label
                     key={i}
                     className={cn(
-                      "flex items-start gap-3 rounded-[4px] border px-4 py-3.5 text-[0.9375rem] transition-colors duration-150 cursor-pointer",
+                      "flex items-start gap-3 rounded-[3px] border px-4 py-3.5 text-[0.9375rem] transition-colors duration-150 cursor-pointer",
                       !isRevealed && isPicked && "border-teal bg-teal-soft text-ink",
                       !isRevealed && !isPicked && "border-line bg-paper hover:border-line-strong text-ink",
                       showCorrect && "border-[#b9d7cb] bg-success-soft text-ink",
@@ -273,7 +273,7 @@ export function PracticeWorkspace() {
                 type="button"
                 onClick={check}
                 disabled={selected === undefined}
-                className="inline-flex items-center rounded-[4px] bg-teal px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none"
+                className="inline-flex items-center rounded-[3px] bg-teal px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none"
               >
                 Check answer
               </button>
@@ -281,7 +281,7 @@ export function PracticeWorkspace() {
               <button
                 type="button"
                 onClick={next}
-                className="inline-flex items-center gap-2 rounded-[4px] bg-teal px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150"
+                className="inline-flex items-center gap-2 rounded-[3px] bg-teal px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150"
               >
                 {index < questions.length - 1 ? "Next question" : "See results"}
                 <ArrowRight size={15} aria-hidden="true" />
@@ -301,7 +301,7 @@ export function PracticeWorkspace() {
       </div>
 
       <aside className="lg:col-span-4">
-        <div className="rounded-[8px] border border-line bg-paper-warm p-5">
+        <div className="rounded-[6px] border border-line bg-paper-warm p-5">
           <p className="text-[0.875rem] font-medium text-ink">This session</p>
           <dl className="mt-4 space-y-3 text-[0.875rem]">
             <div className="flex justify-between gap-4"><dt className="text-ink-muted">Answered</dt><dd className="font-mono tabular-nums text-ink">{answeredCount}/{questions.length}</dd></div>

@@ -37,13 +37,13 @@ const faqs = [
 export default function ContactPage() {
   return (
     <div className="bg-paper">
-      <div className="border-b border-line bg-paper-warm">
+      <div className="border-b border-line bg-paper-warm/60">
         <div className="container-page py-10 md:py-14">
-          <p className="text-[0.8125rem] font-medium tracking-[0.04em] text-teal">Help and contact</p>
-          <h1 className="mt-3 font-serif text-[2rem] leading-[1.15] tracking-[-0.02em] sm:text-[2.75rem] text-balance max-w-[18ch]">
+          <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">Help and contact</p>
+          <h1 className="mt-4 font-serif text-[2.25rem] leading-[1.1] tracking-[-0.025em] sm:text-[3rem] text-balance max-w-[18ch]">
             How can we help?
           </h1>
-          <p className="mt-4 max-w-[38rem] text-[1.0625rem] leading-[1.75] text-ink-muted text-pretty">
+          <p className="mt-5 max-w-[38rem] text-[1.0625rem] leading-[1.8] text-ink-muted text-pretty">
             Ask a question, report a problem, or contact us about Premium access.
           </p>
         </div>
@@ -58,7 +58,7 @@ export default function ContactPage() {
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="rounded-[8px] border border-line bg-white p-6">
+            <div className="rounded-[6px] border border-line bg-white p-6">
               <h2 className="font-sans text-[1.0625rem] font-semibold tracking-normal text-ink">Common questions</h2>
               <div className="mt-4 divide-y divide-line">
                 {faqs.map((faq) => (
@@ -73,7 +73,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div id="privacy" className="mt-6 rounded-[8px] border border-line bg-paper-warm p-6 scroll-mt-24">
+            <div id="privacy" className="mt-6 rounded-[6px] border border-line bg-paper-warm p-6 scroll-mt-24">
               <h2 className="font-sans text-[1.0625rem] font-semibold tracking-normal text-ink">Privacy, in plain language</h2>
               <ul className="mt-4 space-y-3 text-[0.875rem] leading-[1.7] text-ink-muted">
                 <li className="flex gap-2"><span className="text-teal mt-0.5">•</span><span>Starter use does not require an account.</span></li>

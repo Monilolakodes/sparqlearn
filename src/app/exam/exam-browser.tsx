@@ -48,7 +48,7 @@ export function ExamBrowser() {
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
       <div className="lg:col-span-4">
-        <div className="rounded-[8px] border border-line bg-white p-5">
+        <div className="rounded-[6px] border border-line bg-white p-5">
           <p className="text-[0.875rem] font-medium text-ink">Filter questions</p>
           <div className="mt-4 space-y-4">
             <div>
@@ -57,7 +57,7 @@ export function ExamBrowser() {
                 id="exam-filter"
                 value={exam}
                 onChange={(e) => { setExam(e.target.value); setActiveId(null); }}
-                className="w-full rounded-[4px] border border-line-strong bg-paper px-3 py-2.5 text-[16px] sm:text-[0.9375rem] text-ink focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal"
+                className="w-full rounded-[3px] border border-line-strong bg-paper px-3 py-2.5 text-[16px] sm:text-[0.9375rem] text-ink focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal"
               >
                 {exams.map((ex) => <option key={ex} value={ex}>{ex === "All" ? "All exams" : ex}</option>)}
               </select>
@@ -68,7 +68,7 @@ export function ExamBrowser() {
                 id="subject-filter"
                 value={subject}
                 onChange={(e) => { setSubject(e.target.value); setActiveId(null); }}
-                className="w-full rounded-[4px] border border-line-strong bg-paper px-3 py-2.5 text-[16px] sm:text-[0.9375rem] text-ink focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal"
+                className="w-full rounded-[3px] border border-line-strong bg-paper px-3 py-2.5 text-[16px] sm:text-[0.9375rem] text-ink focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal"
               >
                 {allSubjects.map((s) => <option key={s} value={s}>{s}</option>)}
               </select>
@@ -82,8 +82,8 @@ export function ExamBrowser() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-[8px] border border-line bg-white overflow-hidden">
-          <div className="px-4 py-3 border-b border-line bg-paper-warm">
+        <div className="mt-4 rounded-[6px] border border-line bg-white overflow-hidden">
+          <div className="px-4 py-3 border-b border-line bg-paper-warm/60">
             <p className="text-[0.8125rem] font-medium text-ink">Questions</p>
           </div>
           <ul className="max-h-[360px] overflow-y-auto">
@@ -139,7 +139,7 @@ export function ExamBrowser() {
             onReset={() => resetQuestion(active)}
           />
         ) : (
-          <div className="rounded-[8px] border border-line bg-paper-warm p-8 text-center text-[0.9375rem] text-ink-muted">
+          <div className="rounded-[6px] border border-line bg-paper-warm p-8 text-center text-[0.9375rem] text-ink-muted">
             Select a question to begin.
           </div>
         )}
@@ -166,7 +166,7 @@ function QuestionCard({
   const isCorrect = selected === q.answer;
 
   return (
-    <div className="rounded-[8px] border border-line-strong bg-white p-5 sm:p-7">
+    <div className="rounded-[6px] border border-line-strong bg-white p-5 sm:p-7">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.75rem]">
         <span className="font-medium text-ink">{q.exam}</span>
         <span className="text-ink-soft" aria-hidden="true">/</span>
@@ -193,7 +193,7 @@ function QuestionCard({
               <label
                 key={i}
                 className={cn(
-                  "flex items-start gap-3 rounded-[4px] border px-4 py-3.5 text-[0.9375rem] transition-colors duration-150 cursor-pointer",
+                  "flex items-start gap-3 rounded-[3px] border px-4 py-3.5 text-[0.9375rem] transition-colors duration-150 cursor-pointer",
                   !revealed && isPicked && "border-teal bg-teal-soft text-ink",
                   !revealed && !isPicked && "border-line bg-paper hover:border-line-strong text-ink",
                   showCorrect && "border-[#b9d7cb] bg-success-soft text-ink",
@@ -227,7 +227,7 @@ function QuestionCard({
             type="button"
             onClick={onReveal}
             disabled={selected === undefined}
-            className="inline-flex items-center rounded-[4px] bg-teal px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none"
+            className="inline-flex items-center rounded-[3px] bg-teal px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none"
           >
             Check answer
           </button>
@@ -235,7 +235,7 @@ function QuestionCard({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-2 rounded-[4px] border border-line-strong px-4 py-2.5 text-[0.875rem] font-medium text-ink hover:bg-paper-warm transition-colors duration-150"
+            className="inline-flex items-center gap-2 rounded-[3px] border border-line-strong px-4 py-2.5 text-[0.875rem] font-medium text-ink hover:bg-paper-warm transition-colors duration-150"
           >
             <RotateCcw size={14} aria-hidden="true" /> Try again
           </button>

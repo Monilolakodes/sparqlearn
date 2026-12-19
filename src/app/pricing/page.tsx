@@ -27,13 +27,13 @@ function Cell({ value }: { value: string | boolean }) {
 export default function PricingPage() {
   return (
     <div className="bg-paper">
-      <div className="border-b border-line bg-paper-warm">
+      <div className="border-b border-line bg-paper-warm/60">
         <div className="container-page py-10 md:py-14">
-          <p className="text-[0.8125rem] font-medium tracking-[0.04em] text-teal">Pricing</p>
-          <h1 className="mt-3 font-serif text-[2rem] leading-[1.15] tracking-[-0.02em] sm:text-[2.75rem] text-balance max-w-[18ch]">
+          <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">Pricing</p>
+          <h1 className="mt-4 font-serif text-[2.25rem] leading-[1.1] tracking-[-0.025em] sm:text-[3rem] text-balance max-w-[18ch]">
             Start free. Go further when you’re ready.
           </h1>
-          <p className="mt-4 max-w-[40rem] text-[1.0625rem] leading-[1.75] text-ink-muted text-pretty">
+          <p className="mt-5 max-w-[40rem] text-[1.0625rem] leading-[1.8] text-ink-muted text-pretty">
             Use the Starter plan on the website with no account. If you want expanded access,
             Premium is available through our team.
           </p>
@@ -43,7 +43,7 @@ export default function PricingPage() {
       <div className="container-page py-10 md:py-14">
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Starter */}
-          <div className="rounded-[8px] border border-line-strong bg-white p-6 sm:p-8 flex flex-col">
+          <div className="rounded-[6px] border border-line-strong bg-white p-6 sm:p-8 flex flex-col">
             <p className="text-[0.8125rem] font-medium tracking-[0.04em] text-ink-muted">Starter</p>
             <div className="mt-3 flex items-baseline gap-2">
               <span className="font-serif text-[2.5rem] tracking-[-0.02em] text-ink">Free</span>
@@ -71,9 +71,9 @@ export default function PricingPage() {
           </div>
 
           {/* Premium */}
-          <div className="rounded-[8px] border border-teal bg-white p-6 sm:p-8 flex flex-col relative">
+          <div className="rounded-[6px] border border-teal bg-white p-6 sm:p-8 flex flex-col relative">
             <div className="absolute top-0 right-6 -translate-y-1/2">
-              <span className="inline-flex rounded-[4px] bg-teal px-3 py-1 text-[0.75rem] font-medium text-white">Premium</span>
+              <span className="inline-flex rounded-[3px] bg-teal px-3 py-1 text-[0.75rem] font-medium text-white">Premium</span>
             </div>
             <p className="text-[0.8125rem] font-medium tracking-[0.04em] text-ink-muted">Premium</p>
             <div className="mt-3 flex items-baseline gap-2">
@@ -134,7 +134,7 @@ export default function PricingPage() {
         </div>
 
         {/* How premium works */}
-        <div className="mt-14 rounded-[8px] border border-line bg-paper-warm p-6 sm:p-8">
+        <div className="mt-14 rounded-[6px] border border-line bg-paper-warm p-6 sm:p-8">
           <h2 className="font-serif text-[1.35rem] tracking-[-0.01em] text-ink">How Premium works</h2>
           <ol className="mt-5 space-y-4 max-w-[40rem]">
             {[

@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 export default function ExamPage() {
   return (
     <div className="bg-paper">
-      <div className="border-b border-line bg-paper-warm">
+      <div className="border-b border-line bg-paper-warm/60">
         <div className="container-page py-10 md:py-14">
-          <p className="text-[0.8125rem] font-medium tracking-[0.04em] text-teal">Exam Centre</p>
-          <h1 className="mt-3 font-serif text-[2rem] leading-[1.15] tracking-[-0.02em] sm:text-[2.75rem] text-balance max-w-[18ch]">
+          <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">Exam Centre</p>
+          <h1 className="mt-4 font-serif text-[2.25rem] leading-[1.1] tracking-[-0.025em] sm:text-[3rem] text-balance max-w-[18ch]">
             Practise for the exam that matters to you.
           </h1>
-          <p className="mt-4 max-w-[40rem] text-[1.0625rem] leading-[1.75] text-ink-muted text-pretty">
+          <p className="mt-5 max-w-[40rem] text-[1.0625rem] leading-[1.8] text-ink-muted text-pretty">
             Choose an exam, pick a subject, and work through practice questions. Every answer
             comes with an explanation. Questions are labelled by source.
           </p>

@@ -245,7 +245,7 @@ export function TopicLesson({ subject, topic, summary }: { subject: string; topi
                       type="button"
                       onClick={() => { if (!revealed) setSelected(i); }}
                       className={cn(
-                        "flex w-full items-start gap-3 rounded-[4px] border px-4 py-3 text-left text-[0.9375rem] transition-colors duration-150",
+                        "flex w-full items-start gap-3 rounded-[3px] border px-4 py-3 text-left text-[0.9375rem] transition-colors duration-150",
                         !revealed && isPicked && "border-teal bg-teal-soft text-ink",
                         !revealed && !isPicked && "border-line bg-white text-ink-muted hover:border-line-strong",
                         showCorrect && "border-[#b9d7cb] bg-success-soft text-ink",
@@ -267,7 +267,7 @@ export function TopicLesson({ subject, topic, summary }: { subject: string; topi
                     type="button"
                     onClick={() => setRevealed(true)}
                     disabled={selected === null}
-                    className="inline-flex items-center rounded-[4px] bg-teal px-4 py-2.5 text-[0.875rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none"
+                    className="inline-flex items-center rounded-[3px] bg-teal px-4 py-2.5 text-[0.875rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none"
                   >
                     Check answer
                   </button>
@@ -275,14 +275,14 @@ export function TopicLesson({ subject, topic, summary }: { subject: string; topi
                   <button
                     type="button"
                     onClick={() => { setSelected(null); setRevealed(false); }}
-                    className="inline-flex items-center rounded-[4px] border border-line-strong px-4 py-2.5 text-[0.875rem] font-medium text-ink hover:bg-paper-warm transition-colors duration-150"
+                    className="inline-flex items-center rounded-[3px] border border-line-strong px-4 py-2.5 text-[0.875rem] font-medium text-ink hover:bg-paper-warm transition-colors duration-150"
                   >
                     Try again
                   </button>
                 )}
               </div>
               {revealed && (
-                <div className={cn("mt-4 rounded-[4px] border px-4 py-4 max-w-[36rem]", isCorrect ? "border-[#b9d7cb] bg-success-soft" : "border-[#ead9a8] bg-amber-soft")}>
+                <div className={cn("mt-4 rounded-[3px] border px-4 py-4 max-w-[36rem]", isCorrect ? "border-[#b9d7cb] bg-success-soft" : "border-[#ead9a8] bg-amber-soft")}>
                   <p className="text-[0.875rem] font-medium text-ink">{isCorrect ? "Correct." : "Not quite."}</p>
                   <p className="mt-1 text-[0.875rem] leading-[1.7] text-ink-muted">{lesson.check.explanation}</p>
                 </div>

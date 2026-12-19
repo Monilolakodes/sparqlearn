@@ -31,16 +31,16 @@ export default async function TopicPage({ params }: Props) {
 
   return (
     <div className="bg-paper">
-      <div className="border-b border-line bg-paper-warm">
+      <div className="border-b border-line bg-paper-warm/60">
         <div className="container-page py-8 md:py-10">
           <Link href="/topics" className="inline-flex items-center gap-1.5 text-[0.875rem] text-ink-muted hover:text-ink">
             <ArrowLeft size={14} aria-hidden="true" /> All topics
           </Link>
-          <p className="mt-5 text-[0.8125rem] font-medium tracking-[0.04em] text-teal">{subject.name}</p>
-          <h1 className="mt-2 font-serif text-[2rem] leading-[1.15] tracking-[-0.02em] sm:text-[2.5rem] text-balance max-w-[20ch]">
+          <p className="mt-5 font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">{subject.name}</p>
+          <h1 className="mt-2 font-serif text-[2.25rem] leading-[1.1] tracking-[-0.025em] sm:text-[2.75rem] text-balance max-w-[20ch]">
             {topic.title}
           </h1>
-          <p className="mt-4 max-w-[38rem] text-[1.0625rem] leading-[1.75] text-ink-muted text-pretty">
+          <p className="mt-5 max-w-[38rem] text-[1.0625rem] leading-[1.8] text-ink-muted text-pretty">
             {topic.summary}
           </p>
         </div>
@@ -52,7 +52,7 @@ export default async function TopicPage({ params }: Props) {
             <TopicLesson subject={subject.name} topic={topic.title} summary={topic.summary} />
           </div>
           <aside className="lg:col-span-4">
-            <div className="rounded-[8px] border border-line bg-white p-5 sticky top-24">
+            <div className="rounded-[6px] border border-line bg-white p-5 sticky top-24">
               <p className="text-[0.875rem] font-medium text-ink">In this subject</p>
               <ul className="mt-4 space-y-1">
                 {subject.topics.map((t) => {
@@ -61,7 +61,7 @@ export default async function TopicPage({ params }: Props) {
                     <li key={t.slug}>
                       <Link
                         href={`/topics/${subject.slug}/${t.slug}`}
-                        className={`flex items-start gap-2.5 rounded-[4px] px-3 py-2 text-[0.875rem] leading-snug transition-colors duration-150 ${
+                        className={`flex items-start gap-2.5 rounded-[3px] px-3 py-2 text-[0.875rem] leading-snug transition-colors duration-150 ${
                           active ? "bg-teal-soft text-teal font-medium" : "text-ink-muted hover:bg-paper-warm hover:text-ink"
                         }`}
                         aria-current={active ? "page" : undefined}

@@ -11,13 +11,13 @@ export const metadata: Metadata = {
 export default function PracticalsPage() {
   return (
     <div className="bg-paper">
-      <div className="border-b border-line bg-paper-warm">
+      <div className="border-b border-line bg-paper-warm/60">
         <div className="container-page py-10 md:py-14">
-          <p className="text-[0.8125rem] font-medium tracking-[0.04em] text-teal">Virtual practicals</p>
-          <h1 className="mt-3 font-serif text-[2rem] leading-[1.15] tracking-[-0.02em] sm:text-[2.75rem] text-balance max-w-[18ch]">
+          <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">Virtual practicals</p>
+          <h1 className="mt-4 font-serif text-[2.25rem] leading-[1.1] tracking-[-0.025em] sm:text-[3rem] text-balance max-w-[18ch]">
             Try the experiment. See the idea.
           </h1>
-          <p className="mt-4 max-w-[40rem] text-[1.0625rem] leading-[1.75] text-ink-muted text-pretty">
+          <p className="mt-5 max-w-[40rem] text-[1.0625rem] leading-[1.8] text-ink-muted text-pretty">
             These simulations let you change variables and observe the result. They’re built to
             help you understand the concept — they’re digital models, not a replacement for every
             real laboratory.
@@ -64,14 +64,14 @@ export default function PracticalsPage() {
                 <Link
                   key={sim.slug}
                   href={`/practicals/${sim.slug}`}
-                  className="group rounded-[8px] border border-line bg-white p-6 transition-colors duration-150 hover:border-line-strong"
+                  className="group rounded-[6px] border border-line bg-white p-6 transition-colors duration-150 hover:border-line-strong"
                 >
                   {CardInner}
                 </Link>
               );
             }
             return (
-              <div key={sim.slug} className="rounded-[8px] border border-line bg-paper-warm/50 p-6">
+              <div key={sim.slug} className="rounded-[6px] border border-line bg-paper-warm/50 p-6">
                 {CardInner}
               </div>
             );

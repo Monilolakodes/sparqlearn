@@ -54,7 +54,7 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-[8px] border border-[#b9d7cb] bg-success-soft p-6 sm:p-8">
+      <div className="rounded-[6px] border border-[#b9d7cb] bg-success-soft p-6 sm:p-8">
         <div className="flex items-start gap-3">
           <CheckCircle2 size={22} className="text-success shrink-0 mt-0.5" aria-hidden="true" />
           <div>
@@ -62,7 +62,7 @@ export function ContactForm() {
             <p className="mt-2 text-[0.9375rem] leading-[1.75] text-ink-muted max-w-[36rem]">
               This is a frontend demo, so your message wasn’t actually sent. In the live product, this form would go to the Sabi team and you’d get a response by email.
             </p>
-            <div className="mt-5 rounded-[4px] border border-line bg-white px-4 py-4 text-[0.875rem] text-ink-muted">
+            <div className="mt-5 rounded-[3px] border border-line bg-white px-4 py-4 text-[0.875rem] text-ink-muted">
               <p><span className="font-medium text-ink">Name:</span> {form.name}</p>
               <p className="mt-1"><span className="font-medium text-ink">Email:</span> {form.email}</p>
               <p className="mt-1"><span className="font-medium text-ink">Subject:</span> {form.subject}</p>
@@ -70,7 +70,7 @@ export function ContactForm() {
             <button
               type="button"
               onClick={() => { setStatus("idle"); setForm((f) => ({ ...f, message: "" })); }}
-              className="mt-5 inline-flex items-center rounded-[4px] border border-line-strong bg-white px-4 py-2.5 text-[0.875rem] font-medium text-ink hover:bg-paper-warm transition-colors duration-150"
+              className="mt-5 inline-flex items-center rounded-[3px] border border-line-strong bg-white px-4 py-2.5 text-[0.875rem] font-medium text-ink hover:bg-paper-warm transition-colors duration-150"
             >
               Send another message
             </button>
@@ -81,7 +81,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="rounded-[8px] border border-line-strong bg-white p-6 sm:p-7">
+    <div className="rounded-[6px] border border-line-strong bg-white p-6 sm:p-7">
       <h2 className="font-sans text-[1.125rem] font-semibold tracking-normal text-ink">
         {isPremium ? "Contact the team about Premium" : "Send a message"}
       </h2>
@@ -167,7 +167,7 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="inline-flex items-center justify-center rounded-[4px] bg-teal px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150 disabled:opacity-60"
+            className="inline-flex items-center justify-center rounded-[3px] bg-teal px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150 disabled:opacity-60"
           >
             {status === "submitting" ? "Sending…" : "Send message"}
           </button>
@@ -203,5 +203,5 @@ function Field({
 }
 
 function inputClass(hasError: boolean) {
-  return `w-full rounded-[4px] border ${hasError ? "border-[#d8a7a0]" : "border-line-strong"} bg-paper px-3 py-2.5 text-[16px] sm:text-[0.9375rem] text-ink placeholder:text-ink-soft focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal`;
+  return `w-full rounded-[3px] border ${hasError ? "border-[#d8a7a0]" : "border-line-strong"} bg-paper px-3 py-2.5 text-[16px] sm:text-[0.9375rem] text-ink placeholder:text-ink-soft focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal`;
 }
