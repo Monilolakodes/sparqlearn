@@ -5,7 +5,6 @@ export type Subject = {
   name: string;
   description: string;
   topics: { slug: string; title: string; summary: string }[];
-  color: string;
 };
 
 export const subjects: Subject[] = [
@@ -13,8 +12,7 @@ export const subjects: Subject[] = [
     slug: "mathematics",
     name: "Mathematics",
     description: "Numbers, algebra, geometry and the reasoning behind them.",
-    color: "#1f4e4a",
-    topics: [
+      topics: [
       { slug: "quadratic-equations", title: "Quadratic equations", summary: "Solve and graph equations of the form ax² + bx + c = 0, and understand what the roots mean." },
       { slug: "trigonometry", title: "Trigonometry", summary: "Sine, cosine and tangent — how angles relate to sides in right-angled triangles." },
       { slug: "statistics", title: "Statistics and probability", summary: "Collect, describe and reason about data; calculate the chance of events." },
@@ -25,8 +23,7 @@ export const subjects: Subject[] = [
     slug: "english",
     name: "English Language",
     description: "Reading, writing and the structure of clear expression.",
-    color: "#6b5a3a",
-    topics: [
+      topics: [
       { slug: "comprehension", title: "Comprehension", summary: "Read a passage closely and answer questions from evidence in the text." },
       { slug: "lexis-structure", title: "Lexis and structure", summary: "Vocabulary, grammar and sentence construction for clear writing." },
       { slug: "essay-writing", title: "Essay writing", summary: "Plan and write argumentative, narrative and descriptive essays." },
@@ -36,8 +33,7 @@ export const subjects: Subject[] = [
     slug: "biology",
     name: "Biology",
     description: "Living things — how they work, interact and change.",
-    color: "#3f6a4a",
-    topics: [
+      topics: [
       { slug: "cell-structure", title: "Cell structure", summary: "The parts of a cell and what each one does." },
       { slug: "photosynthesis", title: "Photosynthesis", summary: "How plants make food from light, water and carbon dioxide." },
       { slug: "genetics", title: "Genetics and heredity", summary: "How traits pass from parents to offspring through genes." },
@@ -47,9 +43,8 @@ export const subjects: Subject[] = [
     slug: "physics",
     name: "Physics",
     description: "Matter, energy, motion and the rules that connect them.",
-    color: "#4a5a7a",
-    topics: [
-      { slug: "newtons-laws", title: "Newton's laws of motion", summary: "Force, mass and acceleration — why things move the way they do." },
+      topics: [
+      { slug: "newtons-laws", title: "Newton’s laws of motion", summary: "Force, mass and acceleration — why things move the way they do." },
       { slug: "electricity", title: "Electricity", summary: "Current, voltage, resistance and simple circuits." },
       { slug: "waves", title: "Waves and sound", summary: "How energy travels through vibration and oscillation." },
     ],
@@ -58,8 +53,7 @@ export const subjects: Subject[] = [
     slug: "chemistry",
     name: "Chemistry",
     description: "Substances, reactions and what matter is made of.",
-    color: "#7a4a3a",
-    topics: [
+      topics: [
       { slug: "atomic-structure", title: "Atomic structure", summary: "Protons, neutrons, electrons and how atoms are arranged." },
       { slug: "acids-bases", title: "Acids, bases and salts", summary: "pH, neutralisation and the reactions that produce salts." },
       { slug: "chemical-bonding", title: "Chemical bonding", summary: "How atoms join together — ionic, covalent and metallic bonds." },
@@ -69,8 +63,7 @@ export const subjects: Subject[] = [
     slug: "economics",
     name: "Economics",
     description: "How people, firms and governments make choices about scarce resources.",
-    color: "#7a6538",
-    topics: [
+      topics: [
       { slug: "demand-supply", title: "Demand and supply", summary: "How prices are set by what buyers want and sellers offer." },
       { slug: "inflation", title: "Inflation", summary: "Why prices rise over time and what it means for everyday life." },
     ],
@@ -119,12 +112,12 @@ export const sampleQuestions: Question[] = [
     id: "q3",
     exam: "NECO",
     subject: "Physics",
-    topic: "Newton's laws of motion",
+    topic: "Newton’s laws of motion",
     year: 2021,
     text: "A body of mass 5 kg is acted upon by a force of 20 N. What is its acceleration?",
     options: ["2 m/s²", "4 m/s²", "10 m/s²", "100 m/s²"],
     answer: 1,
-    explanation: "Newton's second law: F = ma, so a = F/m = 20 / 5 = 4 m/s².",
+    explanation: "Newton’s second law: F = ma, so a = F/m = 20 / 5 = 4 m/s².",
     source: "practice",
   },
   {
@@ -160,7 +153,7 @@ export const sampleQuestions: Question[] = [
     text: "Choose the option nearest in meaning to the underlined word: The manager was reluctant to approve the request.",
     options: ["Eager", "Unwilling", "Happy", "Ready"],
     answer: 1,
-    explanation: "'Reluctant' means unwilling or hesitant. The manager did not want to approve the request.",
+    explanation: "“Reluctant” means unwilling or hesitant. The manager did not want to approve the request.",
     source: "practice",
   },
 ];
@@ -179,7 +172,7 @@ export const simulations: Simulation[] = [
   {
     slug: "ohms-law",
     subject: "Physics",
-    title: "Ohm's law: voltage, current and resistance",
+    title: "Ohm’s law: voltage, current and resistance",
     objective: "See how changing voltage or resistance affects the current in a simple circuit.",
     description: "Adjust the voltage and resistance of a simple circuit and observe how the current responds. A live reading and graph show the relationship V = IR.",
     duration: "10–15 min",
@@ -190,7 +183,7 @@ export const simulations: Simulation[] = [
     subject: "Physics",
     title: "Projectile motion",
     objective: "Understand how launch angle and speed affect the path of a projectile.",
-    description: "Set the launch angle and initial speed, then watch the projectile's path. Read off the range, maximum height and time of flight.",
+    description: "Set the launch angle and initial speed, then watch the projectile’s path. Read off the range, maximum height and time of flight.",
     duration: "10–15 min",
     status: "available",
   },

@@ -2,126 +2,198 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { User, BookOpen, BarChart3, Shield } from "lucide-react";
+import { User, BookOpen, BarChart3, Shield, ArrowRight } from "lucide-react";
+
+type FieldErrors = {
+  email?: string;
+  password?: string;
+};
 
 export function AccountClient() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [note, setNote] = useState(false);
 
+  function checkEmail(value: string) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+      ? undefined
+      : "Enter a valid email address.";
+  }
+
+  function checkPassword(value: string) {
+    return value.length >= 8
+      ? undefined
+      : "Use at least 8 characters.";
+  }
+
+  function onSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    const next = {
+      email: checkEmail(email),
+      password: checkPassword(password),
+    };
+    setErrors(next);
+    if (!next.email && !next.password) setNote(true);
+  }
+
   return (
-    <div className="bg-paper">
-      <div className="border-b border-line bg-paper-warm/60">
-        <div className="container-page py-10 md:py-14">
-          <p className="font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">Account</p>
-          <h1 className="mt-4 font-serif text-[2.25rem] leading-[1.1] tracking-[-0.025em] sm:text-[3rem] text-balance max-w-[18ch]">
+    <div className="bg-bg">
+      <div className="bg-surface-alt/60">
+        <div className="container-page py-12 md:py-16">
+          <h1 className="mt-4 font-serif text-3xl text-balance max-w-[18ch]">
             Your learning, in one place.
           </h1>
-          <p className="mt-5 max-w-[40rem] text-[1.0625rem] leading-[1.8] text-ink-muted text-pretty">
+          <p className="mt-6 max-w-[40rem] text-lg leading-normal text-text-muted text-pretty">
             You don’t need an account to use the free Starter experience. An account is for
             Premium access and saved progress.
           </p>
         </div>
       </div>
 
-      <div className="container-page py-10 md:py-12">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="container-page py-12 md:py-12">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <div className="rounded-[6px] border border-line-strong bg-white p-6 sm:p-7">
+            <div className="rounded-md border border-line-strong bg-surface p-6 sm:p-8">
               <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-full bg-teal-soft text-teal">
+                <div className="flex size-12 items-center justify-center rounded-sm bg-accent-soft text-accent">
                   <User size={20} strokeWidth={1.5} aria-hidden="true" />
                 </div>
                 <div>
-                  <h2 className="font-sans text-[1.0625rem] font-semibold tracking-normal text-ink">Sign in</h2>
-                  <p className="text-[0.875rem] text-ink-muted">For Premium access and saved progress.</p>
+                  <h2 className="font-sans text-lg font-semibold text-text">Sign in</h2>
+                  <p className="text-sm text-text-muted">For Premium access and saved progress.</p>
                 </div>
               </div>
 
-              <form className="mt-6 space-y-4" onSubmit={(e) => { e.preventDefault(); setNote(true); }}>
+              <form className="mt-6 space-y-4" onSubmit={onSubmit} noValidate>
                 <div>
-                  <label htmlFor="acc-email" className="block text-[0.875rem] font-medium text-ink mb-1.5">Email address</label>
+                  <label htmlFor="acc-email" className="block text-sm font-semibold text-text mb-2">
+                    Email address
+                  </label>
                   <input
                     id="acc-email"
+                    name="email"
                     type="email"
+                    inputMode="email"
                     autoComplete="email"
                     placeholder="you@example.com"
-                    className="w-full rounded-[3px] border border-line-strong bg-paper px-3 py-2.5 text-[16px] sm:text-[0.9375rem] text-ink placeholder:text-ink-soft focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal"
+                    value={email}
+                    onChange={(event) => {
+                      setEmail(event.target.value);
+                      setErrors((current) => ({ ...current, email: undefined }));
+                    }}
+                    onBlur={() => setErrors((current) => ({ ...current, email: checkEmail(email) }))}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "acc-email-error" : undefined}
+                    className={`w-full rounded-sm border bg-bg px-3 py-3 text-base text-text placeholder:text-text-soft ${
+                      errors.email ? "border-danger" : "border-line-strong"
+                    }`}
                   />
+                  {errors.email && (
+                    <p id="acc-email-error" className="mt-2 text-sm text-danger" role="alert">
+                      {errors.email}
+                    </p>
+                  )}
                 </div>
+
                 <div>
-                  <label htmlFor="acc-password" className="block text-[0.875rem] font-medium text-ink mb-1.5">Password</label>
+                  <label htmlFor="acc-password" className="block text-sm font-semibold text-text mb-2">
+                    Password
+                  </label>
                   <input
                     id="acc-password"
+                    name="password"
                     type="password"
                     autoComplete="current-password"
-                    className="w-full rounded-[3px] border border-line-strong bg-paper px-3 py-2.5 text-[16px] sm:text-[0.9375rem] text-ink placeholder:text-ink-soft focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal"
+                    value={password}
+                    onChange={(event) => {
+                      setPassword(event.target.value);
+                      setErrors((current) => ({ ...current, password: undefined }));
+                    }}
+                    onBlur={() => setErrors((current) => ({ ...current, password: checkPassword(password) }))}
+                    aria-invalid={Boolean(errors.password)}
+                    aria-describedby={errors.password ? "acc-password-error" : undefined}
+                    className={`w-full rounded-sm border bg-bg px-3 py-3 text-base text-text placeholder:text-text-soft ${
+                      errors.password ? "border-danger" : "border-line-strong"
+                    }`}
                   />
+                  {errors.password && (
+                    <p id="acc-password-error" className="mt-2 text-sm text-danger" role="alert">
+                      {errors.password}
+                    </p>
+                  )}
                 </div>
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center pt-2">
+
+                <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center rounded-[3px] bg-teal px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150"
+                    className="inline-flex min-h-11 items-center justify-center rounded-sm bg-accent px-6 py-3 text-base font-semibold text-surface hover:bg-accent-strong active:bg-accent-strong on-accent"
                   >
                     Sign in
                   </button>
-                  <button type="button" className="text-[0.875rem] text-ink-muted hover:text-ink text-left sm:ml-2">
-                    Forgot password?
-                  </button>
+                  <Link
+                    href="/contact?subject=Password%20help"
+                    className="inline-flex min-h-11 items-center text-sm text-text-muted hover:text-text active:text-text"
+                  >
+                    Password help
+                  </Link>
                 </div>
               </form>
 
               {note && (
-                <div className="mt-6 rounded-[3px] border border-[#ead9a8] bg-amber-soft px-4 py-3" role="status">
-                  <p className="text-[0.8125rem] leading-[1.7] text-ink-muted">
-                    <span className="font-medium text-ink">Demo note:</span> Sign-in isn’t connected in this frontend prototype. In the live product, accounts are used for Premium access and saved learning history.
+                <div className="mt-6 rounded-sm border border-notice bg-notice px-4 py-3" role="status">
+                  <p className="text-sm leading-normal text-text-muted">
+                    <span className="font-semibold text-text">Demo note:</span> Sign-in isn’t connected in this frontend prototype. In the live product, accounts are used for Premium access and saved learning history.
                   </p>
                 </div>
               )}
 
-              <div className="mt-6 border-t border-line pt-5">
-                <p className="text-[0.9375rem] text-ink">
+              <div className="mt-6 pt-6">
+                <p className="text-base text-text">
                   Want Premium access?{" "}
-                  <Link href="/contact?plan=premium" className="font-medium text-teal hover:text-teal-deep">
+                  <Link href="/contact?plan=premium" className="font-semibold text-accent hover:text-accent-strong">
                     Contact the team
                   </Link>
                 </p>
-                <p className="mt-1 text-[0.8125rem] text-ink-soft">Premium is ₦24,000. An account is required for Premium.</p>
+                <p className="mt-1 text-sm text-text-soft">Premium is ₦24,000. An account is required for Premium.</p>
               </div>
             </div>
           </div>
 
           <aside className="lg:col-span-5 space-y-4">
-            <div className="rounded-[6px] border border-line bg-white p-5">
-              <div className="flex items-center gap-2 text-ink">
-                <BookOpen size={16} className="text-teal" aria-hidden="true" />
-                <p className="text-[0.875rem] font-medium">No account needed for Starter</p>
+            <div className="rounded-md border border-line bg-surface p-6">
+              <div className="flex items-center gap-2 text-text">
+                <BookOpen size={16} className="text-accent" aria-hidden="true" />
+                <p className="text-sm font-semibold">No account needed for Starter</p>
               </div>
-              <p className="mt-2 text-[0.875rem] leading-[1.7] text-ink-muted">
+              <p className="mt-2 text-base leading-normal text-text-muted">
                 You can use the AI tutor, browse topics, and try practice questions without signing in.
               </p>
-              <Link href="/learn" className="mt-3 inline-flex text-[0.875rem] font-medium text-teal hover:text-teal-deep">
-                Start learning →
+              <Link href="/learn" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-strong">
+                Start learning
+                <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="rounded-[6px] border border-line bg-white p-5">
-              <div className="flex items-center gap-2 text-ink">
-                <BarChart3 size={16} className="text-teal" aria-hidden="true" />
-                <p className="text-[0.875rem] font-medium">What an account gives you</p>
+            <div className="rounded-md border border-line bg-surface p-6">
+              <div className="flex items-center gap-2 text-text">
+                <BarChart3 size={16} className="text-accent" aria-hidden="true" />
+                <p className="text-sm font-semibold">What an account gives you</p>
               </div>
-              <ul className="mt-3 space-y-2 text-[0.875rem] leading-[1.65] text-ink-muted">
-                <li className="flex gap-2"><span className="text-teal mt-0.5">•</span><span>Saved learning history across sessions.</span></li>
-                <li className="flex gap-2"><span className="text-teal mt-0.5">•</span><span>Progress by topic and subject.</span></li>
-                <li className="flex gap-2"><span className="text-teal mt-0.5">•</span><span>Premium access when activated.</span></li>
+              <ul className="mt-3 space-y-2 text-base leading-normal text-text-muted">
+                <li className="flex gap-2"><span>Saved learning history across sessions.</span></li>
+                <li className="flex gap-2"><span>Progress by topic and subject.</span></li>
+                <li className="flex gap-2"><span>Premium access when activated.</span></li>
               </ul>
             </div>
 
-            <div className="rounded-[6px] border border-line bg-paper-warm p-5">
-              <div className="flex items-center gap-2 text-ink">
-                <Shield size={16} className="text-teal" aria-hidden="true" />
-                <p className="text-[0.875rem] font-medium">Your data</p>
+            <div className="rounded-md border border-line bg-surface-alt p-6">
+              <div className="flex items-center gap-2 text-text">
+                <Shield size={16} className="text-accent" aria-hidden="true" />
+                <p className="text-sm font-semibold">Your data</p>
               </div>
-              <p className="mt-2 text-[0.875rem] leading-[1.7] text-ink-muted">
-                We only collect what’s needed to run the service. You can request account and data deletion. See our <Link href="/contact#privacy" className="text-teal underline decoration-[#b9d0cc] underline-offset-2">privacy note</Link>.
+              <p className="mt-2 text-base leading-normal text-text-muted">
+                Only what’s needed to run the service is collected. You can request account and data deletion. See the <Link href="/contact#privacy" className="text-accent underline decoration-accent underline-offset-2">privacy note</Link>.
               </p>
             </div>
           </aside>

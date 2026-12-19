@@ -30,30 +30,29 @@ export default async function TopicPage({ params }: Props) {
   const next = subject.topics[topicIndex + 1];
 
   return (
-    <div className="bg-paper">
-      <div className="border-b border-line bg-paper-warm/60">
-        <div className="container-page py-8 md:py-10">
-          <Link href="/topics" className="inline-flex items-center gap-1.5 text-[0.875rem] text-ink-muted hover:text-ink">
+    <div className="bg-bg">
+      <div className="bg-surface-alt/60">
+        <div className="container-page py-8 md:py-12">
+          <Link href="/topics" className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-text">
             <ArrowLeft size={14} aria-hidden="true" /> All topics
           </Link>
-          <p className="mt-5 font-mono text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-teal">{subject.name}</p>
-          <h1 className="mt-2 font-serif text-[2.25rem] leading-[1.1] tracking-[-0.025em] sm:text-[2.75rem] text-balance max-w-[20ch]">
+          <h1 className="mt-2 font-serif text-3xl text-balance max-w-[20ch]">
             {topic.title}
           </h1>
-          <p className="mt-5 max-w-[38rem] text-[1.0625rem] leading-[1.8] text-ink-muted text-pretty">
+          <p className="mt-6 max-w-[38rem] text-lg leading-normal text-text-muted text-pretty">
             {topic.summary}
           </p>
         </div>
       </div>
 
       <div className="container-page py-8 md:py-12">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-8">
             <TopicLesson subject={subject.name} topic={topic.title} summary={topic.summary} />
           </div>
           <aside className="lg:col-span-4">
-            <div className="rounded-[6px] border border-line bg-white p-5 sticky top-24">
-              <p className="text-[0.875rem] font-medium text-ink">In this subject</p>
+            <div className="rounded-md border border-line bg-surface p-6 sticky top-24">
+              <p className="text-sm font-semibold text-text">In this subject</p>
               <ul className="mt-4 space-y-1">
                 {subject.topics.map((t) => {
                   const active = t.slug === topic.slug;
@@ -61,12 +60,12 @@ export default async function TopicPage({ params }: Props) {
                     <li key={t.slug}>
                       <Link
                         href={`/topics/${subject.slug}/${t.slug}`}
-                        className={`flex items-start gap-2.5 rounded-[3px] px-3 py-2 text-[0.875rem] leading-snug transition-colors duration-150 ${
-                          active ? "bg-teal-soft text-teal font-medium" : "text-ink-muted hover:bg-paper-warm hover:text-ink"
+                        className={`flex items-start gap-2 rounded-sm px-3 py-2 text-sm leading-normal ${
+                          active ? "bg-accent-soft text-accent font-semibold" : "text-text-muted hover:bg-surface-alt hover:text-text"
                         }`}
                         aria-current={active ? "page" : undefined}
                       >
-                        <span className={`mt-1 size-1.5 shrink-0 rounded-full ${active ? "bg-teal" : "bg-line-strong"}`} aria-hidden="true" />
+                        <span className={`mt-1 size-2 shrink-0 rounded-sm ${active ? "bg-accent" : "bg-line-strong"}`} aria-hidden="true" />
                         {t.title}
                       </Link>
                     </li>
@@ -74,7 +73,7 @@ export default async function TopicPage({ params }: Props) {
                 })}
               </ul>
 
-              <div className="mt-6 border-t border-line pt-5 space-y-3">
+              <div className="mt-6 pt-6 space-y-3">
                 <ButtonLink href={`/learn?q=${encodeURIComponent(`Explain ${topic.title} in ${subject.name} for a secondary school student`)}`} variant="secondary" size="sm" className="w-full justify-center">
                   <MessageCircle size={15} aria-hidden="true" />
                   Ask the tutor about this
@@ -86,9 +85,9 @@ export default async function TopicPage({ params }: Props) {
               </div>
 
               {next && (
-                <div className="mt-6 border-t border-line pt-5">
-                  <p className="text-[0.75rem] text-ink-soft">Next topic</p>
-                  <Link href={`/topics/${subject.slug}/${next.slug}`} className="mt-1 inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-teal hover:text-teal-deep">
+                <div className="mt-6 pt-6">
+                  <p className="text-xs text-text-soft">Next topic</p>
+                  <Link href={`/topics/${subject.slug}/${next.slug}`} className="mt-1 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-strong">
                     {next.title} <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                 </div>

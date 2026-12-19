@@ -72,7 +72,7 @@ function getLesson(subject: string, topic: string, summary: string): { intro: st
           heading: "Why it matters",
           body: [
             "Glucose gives the plant energy to grow. It can also be stored as starch or used to build cellulose for cell walls.",
-            "Oxygen is released as a by-product. This is the main source of the oxygen in our atmosphere.",
+            "Oxygen is released as a by-product. This is the main source of the oxygen in Earth’s atmosphere.",
           ],
         },
         {
@@ -183,28 +183,27 @@ export function TopicLesson({ subject, topic, summary }: { subject: string; topi
   return (
     <div>
       <div className="space-y-8">
-        <p className="text-[1.0625rem] leading-[1.8] text-ink-muted border-l-2 border-teal pl-4">
+        <p className="text-lg leading-normal text-text-muted rounded-sm border border-line bg-surface px-4 py-4">
           {lesson.intro}
         </p>
 
-        {lesson.sections.map((section, i) => (
-          <section key={section.heading} className="border-t border-line pt-7">
+        {lesson.sections.map((section) => (
+          <section key={section.heading} className="pt-8">
             <div className="flex items-baseline gap-3">
-              <span className="font-mono text-[0.75rem] text-teal tabular-nums">0{i + 1}</span>
-              <h2 className="font-sans text-[1.125rem] font-semibold tracking-normal text-ink">
+              <h2 className="font-sans text-lg font-semibold text-text">
                 {section.heading}
               </h2>
             </div>
-            <div className="mt-4 space-y-3 pl-7">
+            <div className="mt-4 space-y-3 pl-8">
               {section.body.map((p, j) => (
-                <p key={j} className="text-[0.9375rem] leading-[1.8] text-ink-muted max-w-[42rem]">
+                <p key={j} className="text-base leading-normal text-text-muted max-w-[42rem]">
                   {p}
                 </p>
               ))}
               {section.example && (
-                <div className="mt-4 rounded-[6px] border border-line bg-paper-warm px-4 py-4">
-                  <p className="text-[0.75rem] font-medium tracking-[0.02em] text-teal uppercase">{section.example.label}</p>
-                  <pre className="mt-2 whitespace-pre-wrap font-sans text-[0.9375rem] leading-[1.75] text-ink">
+                <div className="mt-4 rounded-md border border-line bg-surface-alt px-4 py-4">
+                  <p className="text-xs font-semibold text-accent">{section.example.label}</p>
+                  <pre className="mt-2 whitespace-pre-wrap font-sans text-base leading-normal text-text">
                     {section.example.text}
                   </pre>
                 </div>
@@ -214,7 +213,7 @@ export function TopicLesson({ subject, topic, summary }: { subject: string; topi
         ))}
 
         {/* Quick check */}
-        <section className="border-t border-line pt-7">
+        <section className="pt-8">
           <button
             type="button"
             onClick={() => setOpenCheck((v) => !v)}
@@ -223,15 +222,14 @@ export function TopicLesson({ subject, topic, summary }: { subject: string; topi
             aria-controls="quick-check"
           >
             <div className="flex items-baseline gap-3">
-              <span className="font-mono text-[0.75rem] text-teal tabular-nums">0{lesson.sections.length + 1}</span>
-              <h2 className="font-sans text-[1.125rem] font-semibold tracking-normal text-ink">Quick check</h2>
+              <h2 className="font-sans text-lg font-semibold text-text">Quick check</h2>
             </div>
-            {openCheck ? <ChevronUp size={18} className="text-ink-soft" aria-hidden="true" /> : <ChevronDown size={18} className="text-ink-soft" aria-hidden="true" />}
+            {openCheck ? <ChevronUp size={18} className="text-text-soft" aria-hidden="true" /> : <ChevronDown size={18} className="text-text-soft" aria-hidden="true" />}
           </button>
 
           {openCheck && (
-            <div id="quick-check" className="mt-4 pl-7">
-              <p className="text-[1rem] leading-[1.7] text-ink font-medium max-w-[40rem]">
+            <div id="quick-check" className="mt-4 pl-8">
+              <p className="text-base leading-normal text-text font-semibold max-w-[40rem]">
                 {lesson.check.question}
               </p>
               <div className="mt-4 space-y-2 max-w-[36rem]">
@@ -245,18 +243,18 @@ export function TopicLesson({ subject, topic, summary }: { subject: string; topi
                       type="button"
                       onClick={() => { if (!revealed) setSelected(i); }}
                       className={cn(
-                        "flex w-full items-start gap-3 rounded-[3px] border px-4 py-3 text-left text-[0.9375rem] transition-colors duration-150",
-                        !revealed && isPicked && "border-teal bg-teal-soft text-ink",
-                        !revealed && !isPicked && "border-line bg-white text-ink-muted hover:border-line-strong",
-                        showCorrect && "border-[#b9d7cb] bg-success-soft text-ink",
-                        showWrong && "border-[#e6c9c5] bg-danger-soft text-ink",
-                        revealed && !showCorrect && !showWrong && "border-line bg-paper text-ink-soft"
+                        "flex w-full items-start gap-3 rounded-sm border px-4 py-3 text-left text-base",
+                        !revealed && isPicked && "border-accent bg-accent-soft text-text",
+                        !revealed && !isPicked && "border-line bg-surface text-text-muted hover:border-line-strong",
+                        showCorrect && "border-success bg-success-soft text-text",
+                        showWrong && "border-danger bg-danger-soft text-text",
+                        revealed && !showCorrect && !showWrong && "border-line bg-bg text-text-soft"
                       )}
                       aria-pressed={isPicked}
                     >
-                      <span className="font-mono text-[0.8125rem] tabular-nums pt-0.5 text-ink-soft">{String.fromCharCode(65 + i)}.</span>
-                      <span className="leading-snug">{opt}</span>
-                      {showCorrect && <Check size={16} className="ml-auto mt-0.5 text-success shrink-0" aria-label="Correct" />}
+                      <span className="font-sans text-sm tabular-nums pt-1 text-text-soft">{String.fromCharCode(65 + i)}.</span>
+                      <span className="leading-normal">{opt}</span>
+                      {showCorrect && <Check size={16} className="ml-auto mt-1 text-success shrink-0" aria-label="Correct" />}
                     </button>
                   );
                 })}
@@ -267,7 +265,7 @@ export function TopicLesson({ subject, topic, summary }: { subject: string; topi
                     type="button"
                     onClick={() => setRevealed(true)}
                     disabled={selected === null}
-                    className="inline-flex items-center rounded-[3px] bg-teal px-4 py-2.5 text-[0.875rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none"
+                    className="inline-flex items-center rounded-sm bg-accent px-4 py-3 text-sm font-semibold text-surface hover:bg-accent-strong disabled:opacity-40 disabled:pointer-events-none"
                   >
                     Check answer
                   </button>
@@ -275,16 +273,16 @@ export function TopicLesson({ subject, topic, summary }: { subject: string; topi
                   <button
                     type="button"
                     onClick={() => { setSelected(null); setRevealed(false); }}
-                    className="inline-flex items-center rounded-[3px] border border-line-strong px-4 py-2.5 text-[0.875rem] font-medium text-ink hover:bg-paper-warm transition-colors duration-150"
+                    className="inline-flex items-center rounded-sm border border-line-strong px-4 py-3 text-sm font-semibold text-text hover:bg-surface-alt"
                   >
                     Try again
                   </button>
                 )}
               </div>
               {revealed && (
-                <div className={cn("mt-4 rounded-[3px] border px-4 py-4 max-w-[36rem]", isCorrect ? "border-[#b9d7cb] bg-success-soft" : "border-[#ead9a8] bg-amber-soft")}>
-                  <p className="text-[0.875rem] font-medium text-ink">{isCorrect ? "Correct." : "Not quite."}</p>
-                  <p className="mt-1 text-[0.875rem] leading-[1.7] text-ink-muted">{lesson.check.explanation}</p>
+                <div className={cn("mt-4 rounded-sm border px-4 py-4 max-w-[36rem]", isCorrect ? "border-success bg-success-soft" : "border-notice bg-notice")}>
+                  <p className="text-sm font-semibold text-text">{isCorrect ? "Correct." : "Not quite."}</p>
+                  <p className="mt-1 text-base leading-normal text-text-muted">{lesson.check.explanation}</p>
                 </div>
               )}
             </div>

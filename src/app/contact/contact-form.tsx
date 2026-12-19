@@ -15,11 +15,12 @@ type FormState = {
 export function ContactForm() {
   const sp = useSearchParams();
   const isPremium = sp.get("plan") === "premium";
+  const requestedSubject = sp.get("subject");
   const [form, setForm] = useState<FormState>({
     name: "",
     email: "",
     phone: "",
-    subject: isPremium ? "Premium enquiry" : "General question",
+    subject: isPremium ? "Premium enquiry" : requestedSubject || "General question",
     message: isPremium ? "I’m interested in the Premium plan (₦24,000). Please let me know the next steps." : "",
   });
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
@@ -39,6 +40,11 @@ export function ContactForm() {
     return next;
   }
 
+  function validateField(key: keyof FormState) {
+    const next = validate();
+    setErrors((current) => ({ ...current, [key]: next[key] }));
+  }
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     const next = validate();
@@ -54,23 +60,23 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-[6px] border border-[#b9d7cb] bg-success-soft p-6 sm:p-8">
+      <div className="rounded-md border border-success bg-success-soft p-6 sm:p-8">
         <div className="flex items-start gap-3">
-          <CheckCircle2 size={22} className="text-success shrink-0 mt-0.5" aria-hidden="true" />
+          <CheckCircle2 size={22} className="text-success shrink-0 mt-1" aria-hidden="true" />
           <div>
-            <h2 className="font-sans text-[1.125rem] font-semibold tracking-normal text-ink">Message ready to send</h2>
-            <p className="mt-2 text-[0.9375rem] leading-[1.75] text-ink-muted max-w-[36rem]">
+            <h2 className="font-sans text-lg font-semibold text-text">Message ready to send</h2>
+            <p className="mt-2 text-base leading-normal text-text-muted max-w-[36rem]">
               This is a frontend demo, so your message wasn’t actually sent. In the live product, this form would go to the SparqLearn team and you’d get a response by email.
             </p>
-            <div className="mt-5 rounded-[3px] border border-line bg-white px-4 py-4 text-[0.875rem] text-ink-muted">
-              <p><span className="font-medium text-ink">Name:</span> {form.name}</p>
-              <p className="mt-1"><span className="font-medium text-ink">Email:</span> {form.email}</p>
-              <p className="mt-1"><span className="font-medium text-ink">Subject:</span> {form.subject}</p>
+            <div className="mt-6 rounded-sm border border-line bg-surface px-4 py-4 text-sm text-text-muted">
+              <p><span className="font-semibold text-text">Name:</span> {form.name}</p>
+              <p className="mt-1"><span className="font-semibold text-text">Email:</span> {form.email}</p>
+              <p className="mt-1"><span className="font-semibold text-text">Subject:</span> {form.subject}</p>
             </div>
             <button
               type="button"
               onClick={() => { setStatus("idle"); setForm((f) => ({ ...f, message: "" })); }}
-              className="mt-5 inline-flex items-center rounded-[3px] border border-line-strong bg-white px-4 py-2.5 text-[0.875rem] font-medium text-ink hover:bg-paper-warm transition-colors duration-150"
+              className="mt-6 inline-flex items-center rounded-sm border border-line-strong bg-surface px-4 py-3 text-sm font-semibold text-text hover:bg-surface-alt"
             >
               Send another message
             </button>
@@ -81,14 +87,14 @@ export function ContactForm() {
   }
 
   return (
-    <div className="rounded-[6px] border border-line-strong bg-white p-6 sm:p-7">
-      <h2 className="font-sans text-[1.125rem] font-semibold tracking-normal text-ink">
+    <div className="rounded-md border border-line-strong bg-surface p-6 sm:p-8">
+      <h2 className="font-sans text-lg font-semibold text-text">
         {isPremium ? "Contact the team about Premium" : "Send a message"}
       </h2>
-      <p className="mt-2 text-[0.9375rem] leading-[1.7] text-ink-muted">
+      <p className="mt-2 text-base leading-normal text-text-muted">
         {isPremium
-          ? "Tell us a bit about yourself and we’ll get back to you with the next steps for Premium access (₦24,000)."
-          : "We’ll use this to respond to your question. No account needed."}
+          ? "Add your details and the team will reply with the next steps for Premium access (₦24,000)."
+          : "This is used to respond to your question. No account needed."}
       </p>
 
       <form onSubmit={onSubmit} className="mt-6 space-y-5" noValidate>
@@ -100,6 +106,7 @@ export function ContactForm() {
             autoComplete="name"
             value={form.name}
             onChange={(e) => set("name", e.target.value)}
+            onBlur={() => validateField("name")}
             className={inputClass(!!errors.name)}
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? "name-error" : undefined}
@@ -115,6 +122,7 @@ export function ContactForm() {
             inputMode="email"
             value={form.email}
             onChange={(e) => set("email", e.target.value)}
+            onBlur={() => validateField("email")}
             className={inputClass(!!errors.email)}
             aria-invalid={!!errors.email}
             aria-describedby={errors.email ? "email-error" : undefined}
@@ -146,6 +154,7 @@ export function ContactForm() {
             <option>General question</option>
             <option>Report a content error</option>
             <option>Account help</option>
+            <option>Password help</option>
             <option>Other</option>
           </select>
         </Field>
@@ -157,6 +166,7 @@ export function ContactForm() {
             rows={5}
             value={form.message}
             onChange={(e) => set("message", e.target.value)}
+            onBlur={() => validateField("message")}
             className={inputClass(!!errors.message)}
             aria-invalid={!!errors.message}
             aria-describedby={errors.message ? "message-error" : undefined}
@@ -167,11 +177,12 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="inline-flex items-center justify-center rounded-[3px] bg-teal px-5 py-2.5 text-[0.9375rem] font-medium text-white hover:bg-teal-deep transition-colors duration-150 disabled:opacity-60"
+            aria-busy={status === "submitting"}
+            className="inline-flex min-h-11 items-center justify-center rounded-sm bg-accent px-6 py-3 text-base font-semibold text-surface hover:bg-accent-strong disabled:opacity-60"
           >
             {status === "submitting" ? "Sending…" : "Send message"}
           </button>
-          <p className="text-[0.8125rem] text-ink-soft">We’ll only use your details to respond.</p>
+          <p className="text-sm text-text-soft">Details are used only to respond.</p>
         </div>
       </form>
     </div>
@@ -193,15 +204,15 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-[0.875rem] font-medium text-ink mb-1.5">
+      <label htmlFor={id} className="block text-sm font-semibold text-text mb-2">
         {label} {required && <span className="text-danger">*</span>}
       </label>
       {children}
-      {error && <p id={`${id}-error`} className="mt-1.5 text-[0.8125rem] text-danger" role="alert">{error}</p>}
+      {error && <p id={`${id}-error`} className="mt-2 text-sm text-danger" role="alert">{error}</p>}
     </div>
   );
 }
 
 function inputClass(hasError: boolean) {
-  return `w-full rounded-[3px] border ${hasError ? "border-[#d8a7a0]" : "border-line-strong"} bg-paper px-3 py-2.5 text-[16px] sm:text-[0.9375rem] text-ink placeholder:text-ink-soft focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal`;
+  return `w-full rounded-sm border ${hasError ? "border-danger" : "border-line-strong"} bg-bg px-3 py-3 text-base text-text placeholder:text-text-soft`;
 }

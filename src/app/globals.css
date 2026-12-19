@@ -1,76 +1,157 @@
 ﻿@import "tailwindcss";
 
+/*
+  SparqLearn design system.
+  Concept: the annotated answer sheet — calm paper, disciplined type,
+  one teacher's pen mark used only where attention belongs.
+  Colour names describe their job, never their hue.
+*/
 :root {
-  /* Base */
-  --paper: #fbfaf6;
-  --paper-warm: #f4f3ed;
-  --paper-deep: #eceae2;
-  --ink: #132120;
-  --ink-muted: #465756;
-  --ink-soft: #687776;
-  --line: #daddd8;
-  --line-strong: #b7c6c2;
+  color-scheme: light;
 
-  /* Brand accent */
-  --teal: #1a5c56;
-  --teal-deep: #124542;
-  --teal-soft: #e8f2f0;
-  --teal-mid: #cfe2de;
+  --bg: #f4f7f7;
+  --surface: #ffffff;
+  --surface-alt: #eaf0f0;
+  --surface-deep: #dfe8e7;
 
-  /* Supporting */
-  --amber: #b8791a;
-  --amber-soft: #fbf4e6;
-  --danger: #b34a3d;
-  --danger-soft: #fbeae8;
-  --success: #2e6b56;
-  --success-soft: #e8f2ee;
+  --text: #12211f;
+  --text-muted: #435755;
+  --text-soft: #546765;
 
-  /* Radii */
-  --radius: 4px;
-  --radius-md: 8px;
+  --line: #ccd8d6;
+  --line-strong: #6f8985;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(19, 33, 32, 0.04), 0 6px 16px rgba(19, 33, 32, 0.03);
-  --shadow: 0 1px 2px rgba(19, 33, 32, 0.05), 0 14px 36px rgba(19, 33, 32, 0.06);
+  --accent: #0c5a55;
+  --accent-strong: #083f3b;
+  --accent-soft: #e2efec;
+  --accent-mid: #c4ded9;
+
+  --notice: #e6eef0;
+  --notice-text: #29474c;
+
+  --danger: #a33a31;
+  --danger-soft: #f9e9e7;
+  --success: #1d6b50;
+  --success-soft: #e3f0e9;
+
+  --mark: #0c5a55;
+  --focus: #083f3b;
+
+  --radius-1: 4px;
+  --radius-2: 8px;
+  --radius-3: 16px;
+}
+
+/* Dark mode is a separate cool-ink palette, not an inversion of the light one. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --bg: #0b1716;
+    --surface: #12211f;
+    --surface-alt: #182927;
+    --surface-deep: #203330;
+
+    --text: #edf4f2;
+    --text-muted: #b8c9c5;
+    --text-soft: #9bb0ab;
+
+    --line: #2c4340;
+    --line-strong: #78918d;
+
+    --accent: #7fd3c4;
+    --accent-strong: #a5e5d9;
+    --accent-soft: #183a36;
+    --accent-mid: #275c54;
+
+    --notice: #173038;
+    --notice-text: #bcd4d7;
+
+    --danger: #ff9e92;
+    --danger-soft: #3a1d1a;
+    --success: #7bd4a5;
+    --success-soft: #143128;
+
+    --mark: #7fd3c4;
+    --focus: #a5e5d9;
+  }
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-warm: var(--paper-warm);
-  --color-paper-deep: var(--paper-deep);
-  --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-soft: var(--ink-soft);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-deep: var(--surface-deep);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-soft: var(--text-soft);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
-  --color-teal: var(--teal);
-  --color-teal-deep: var(--teal-deep);
-  --color-teal-soft: var(--teal-soft);
-  --color-teal-mid: var(--teal-mid);
-  --color-amber: var(--amber);
-  --color-amber-soft: var(--amber-soft);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-mid: var(--accent-mid);
+  --color-notice: var(--notice);
+  --color-notice-text: var(--notice-text);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
-  --font-sans: var(--font-dm-sans);
-  --font-serif: var(--font-source-serif);
-  --font-mono: var(--font-dm-mono);
-  --radius-sm: var(--radius);
-  --radius-md: var(--radius-md);
+  --color-mark: var(--mark);
+
+  --font-sans: var(--font-body), "Segoe UI", system-ui, sans-serif;
+  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.75rem, 1.55rem + 1vw, 2.125rem);
+  --text-3xl: clamp(2.25rem, 1.8rem + 2.4vw, 3.25rem);
+  --text-4xl: clamp(2.75rem, 2rem + 4vw, 4.5rem);
+
+  --spacing: 0.25rem;
+  --radius-sm: var(--radius-1);
+  --radius-md: var(--radius-2);
+  --radius-lg: var(--radius-3);
 }
 
 @layer base {
-  * {
-    border-color: var(--line);
-  }
+  * { border-color: var(--line); }
   html {
-    background: var(--paper);
-    color: var(--ink);
-    scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    background: var(--bg);
+    color: var(--text);
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
   }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  h1 { line-height: 1.05; }
+  p { text-wrap: pretty; }
+  a { color: inherit; text-decoration: none; cursor: pointer; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  input, textarea, select { font: inherit; color: inherit; font-size: var(--text-base); }
+  ::selection { background: var(--accent-mid); color: var(--text); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .on-accent:focus-visible { outline-color: var(--surface); }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
@@ -79,82 +160,37 @@
       transition-duration: 0.01ms !important;
     }
   }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-dm-sans), "Segoe UI", system-ui, sans-serif;
-    font-size: 1rem;
-    line-height: 1.6;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-  }
-  h1, h2, h3, h4 {
-    font-family: var(--font-source-serif), Georgia, "Times New Roman", serif;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.12;
-    color: var(--ink);
-    text-wrap: balance;
-  }
-  p { text-wrap: pretty; }
-  a { color: inherit; text-decoration: none; }
-  ::selection {
-    background: #d8e7e4;
-    color: var(--ink);
-  }
-  :focus-visible {
-    outline: 2px solid var(--teal);
-    outline-offset: 2px;
-  }
-  input, textarea, select {
-    font: inherit;
-    color: inherit;
-  }
-  button {
-    font: inherit;
-    color: inherit;
-    background: none;
-    border: none;
-    padding: 0;
-    margin: 0;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+  @media (max-width: 767px) {
+    .hit-area { min-height: 44px; min-width: 44px; }
   }
 }
 
 @utility container-page {
-  width: min(100% - 2.5rem, 1240px);
+  width: min(100% - 2rem, 1440px);
   margin-inline: auto;
 }
-@media (min-width: 1024px) {
-  .container-page {
-    width: min(100% - 4rem, 1240px);
-  }
+@media (min-width: 768px) {
+  .container-page { width: min(100% - 4rem, 1440px); }
 }
 @utility section-pad {
-  padding-block: 4.5rem;
+  padding-block: 4rem;
 }
 @media (min-width: 768px) {
-  .section-pad { padding-block: 6.5rem; }
+  .section-pad { padding-block: 6rem; }
 }
-@utility label-mono {
-  font-family: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.6875rem;
-  line-height: 1.4;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-@utility surface {
-  background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-}
-@utility surface-warm {
-  background: var(--paper-warm);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
+
+/* The single recurring annotation: a teacher's pen sweep under a key phrase. */
+.pen-mark { position: relative; display: inline-block; }
+.pen-mark::after {
+  content: "";
+  position: absolute;
+  left: -0.05em;
+  right: -0.05em;
+  bottom: -0.14em;
+  height: 0.34em;
+  background-color: var(--mark);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M3 10 C 36 3, 70 14, 108 7 S 181 12, 237 5' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M3 10 C 36 3, 70 14, 108 7 S 181 12, 237 5' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  pointer-events: none;
+  opacity: 0.9;
 }

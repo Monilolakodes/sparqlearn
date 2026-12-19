@@ -20,7 +20,7 @@ const columns = [
     ],
   },
   {
-    heading: "Exams covered",
+    heading: "Exams",
     links: [
       { href: "/exam?exam=WAEC", label: "WAEC" },
       { href: "/exam?exam=JAMB", label: "JAMB / UTME" },
@@ -31,35 +31,33 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-paper-warm">
-      <div className="container-page py-14 md:py-18">
-        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
+    <footer className="border-t border-line bg-surface-alt">
+      <div className="container-page py-16 md:py-16">
+        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
-            <div className="flex items-center gap-3">
-              <p className="font-serif text-[1.5rem] font-semibold tracking-[-0.03em] text-ink">
-                SparqLearn
-              </p>
-              <span className="font-mono text-[0.625rem] font-medium tracking-[0.14em] uppercase text-ink-soft mt-1">
-                Study platform
-              </span>
-            </div>
-            <p className="mt-4 max-w-[30ch] text-[0.9375rem] leading-[1.75] text-ink-muted">
-              A learning space that helps you understand, practise, and prepare.
+            <p className="font-serif text-xl font-semibold text-text">
+              SparqLearn
             </p>
-            <p className="mt-8 text-[0.8125rem] text-ink-soft">
-              Built for students in Nigeria.
+            <p className="mt-4 max-w-[30ch] text-base leading-normal text-text-muted">
+              A learning space for Nigerian students preparing for WAEC, JAMB and NECO.
             </p>
+            <a
+              href="mailto:hello@sparqlearn.com"
+              className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline decoration-accent decoration-1 underline-offset-4 hover:text-accent-strong active:text-accent-strong"
+            >
+              hello@sparqlearn.com
+            </a>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
             {columns.map((col) => (
               <div key={col.heading}>
-                <p className="font-mono text-[0.6875rem] font-medium tracking-[0.1em] uppercase text-ink-soft">{col.heading}</p>
-                <ul className="mt-4 space-y-3">
+                <p className="text-sm font-semibold text-text">{col.heading}</p>
+                <ul className="mt-4 space-y-1">
                   {col.links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-[0.9375rem] text-ink-muted hover:text-ink transition-colors duration-150"
+                        className="inline-flex min-h-11 items-center text-sm text-text-muted hover:text-text active:text-text"
                       >
                         {link.label}
                       </Link>
@@ -70,19 +68,15 @@ export function SiteFooter() {
             ))}
           </div>
         </div>
-        <div className="mt-14 flex flex-col gap-4 border-t border-line pt-6 text-[0.8125rem] text-ink-soft md:flex-row md:items-end md:justify-between">
-          <p className="font-mono text-[0.6875rem] tracking-[0.04em] text-ink-soft">
-            &copy; 2026 SparqLearn.
-          </p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/contact#privacy" className="hover:text-ink transition-colors duration-150">Privacy</Link>
-            <Link href="/contact" className="hover:text-ink transition-colors duration-150">Contact</Link>
-            <span className="text-ink-soft/80">AI can make mistakes. Check important answers.</span>
+        <div className="mt-16 flex flex-col gap-3 text-xs text-text-soft md:flex-row md:items-center md:justify-between">
+          <p>© 2026 SparqLearn.</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+            <Link href="/contact#privacy" className="inline-flex min-h-11 items-center hover:text-text active:text-text">Privacy</Link>
+            <Link href="/contact" className="inline-flex min-h-11 items-center hover:text-text active:text-text">Contact</Link>
+            <span>AI can make mistakes. Check important answers.</span>
           </div>
         </div>
       </div>
     </footer>
   );
 }
-
-

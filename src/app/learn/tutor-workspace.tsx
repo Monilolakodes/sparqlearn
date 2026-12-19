@@ -13,9 +13,9 @@ type Message = {
 };
 
 const suggestions = [
-  "Explain photosynthesis like I'm in SS2",
+  "Explain photosynthesis like I’m in SS2",
   "How do I solve quadratic equations?",
-  "What is Newton's second law?",
+  "What is Newton’s second law?",
   "What is the difference between demand and supply?",
 ];
 
@@ -28,7 +28,7 @@ function renderContent(text: string) {
       const ordered = /^\d+\./.test(lines[0].trim());
       const Tag = ordered ? "ol" : "ul";
       return (
-        <Tag key={i} className={cn("my-3 space-y-1.5 pl-5 text-[0.9375rem] leading-[1.75]", ordered ? "list-decimal" : "list-disc")}>
+        <Tag key={i} className={cn("my-3 space-y-2 pl-5 text-base leading-normal", ordered ? "list-decimal" : "list-disc")}>
           {lines.map((l, j) => (
             <li key={j}>{inlineFormat(l.replace(/^(\d+\.|-)\s/, ""))}</li>
           ))}
@@ -36,7 +36,7 @@ function renderContent(text: string) {
       );
     }
     return (
-      <p key={i} className="my-2 text-[0.9375rem] leading-[1.75] text-ink">
+      <p key={i} className="my-2 text-base leading-normal text-text">
         {inlineFormat(block)}
       </p>
     );
@@ -47,7 +47,7 @@ function inlineFormat(text: string) {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
   return parts.map((p, j) => {
     if (p.startsWith("**") && p.endsWith("**")) {
-      return <strong key={j} className="font-semibold text-ink">{p.slice(2, -2)}</strong>;
+      return <strong key={j} className="font-semibold text-text">{p.slice(2, -2)}</strong>;
     }
     if (p.startsWith("*") && p.endsWith("*")) {
       return <em key={j}>{p.slice(1, -1)}</em>;
@@ -124,22 +124,22 @@ export function TutorWorkspace() {
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
       <div className="lg:col-span-8">
-        <div className="flex min-h-[480px] flex-col rounded-[6px] border border-line-strong bg-white">
-          <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3 sm:px-5">
-            <div className="flex items-center gap-2.5">
-              <div className="flex size-7 items-center justify-center rounded-full bg-teal-soft text-teal">
+        <div className="flex min-h-[480px] flex-col rounded-md border border-line-strong bg-surface">
+          <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
+            <div className="flex items-center gap-2">
+              <div className="flex size-8 items-center justify-center rounded-sm bg-accent-soft text-accent">
                 <Sparkles size={14} aria-hidden="true" />
               </div>
               <div>
-                <p className="text-[0.875rem] font-medium text-ink">SparqLearn tutor</p>
-                <p className="text-[0.75rem] text-ink-soft">AI-powered - check important answers</p>
+                <p className="text-sm font-semibold text-text">SparqLearn tutor</p>
+                <p className="text-xs text-text-soft">AI-powered — check important answers</p>
               </div>
             </div>
             {messages.length > 0 && (
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex items-center gap-1.5 rounded-[3px] px-2.5 py-1.5 text-[0.8125rem] text-ink-muted hover:bg-paper-warm hover:text-ink transition-colors duration-150"
+                className="inline-flex items-center gap-2 rounded-sm px-3 py-2 text-sm text-text-muted hover:bg-surface-alt hover:text-text"
               >
                 <RotateCcw size={14} aria-hidden="true" />
                 New chat
@@ -147,13 +147,13 @@ export function TutorWorkspace() {
             )}
           </div>
 
-          <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-5 sm:px-5" aria-live="polite">
+          <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-5 sm:px-6" aria-live="polite">
             {messages.length === 0 ? (
               <div className="mx-auto max-w-[32rem] py-8 sm:py-12">
-                <p className="font-serif text-[1.35rem] text-ink tracking-[-0.01em]">
+                <p className="font-serif text-xl text-text">
                   What do you want to understand today?
                 </p>
-                <p className="mt-2 text-[0.9375rem] leading-[1.7] text-ink-muted">
+                <p className="mt-2 text-base leading-normal text-text-muted">
                   Pick a suggestion or type your own question below.
                 </p>
                 <div className="mt-6 flex flex-col gap-2">
@@ -162,7 +162,7 @@ export function TutorWorkspace() {
                       key={s}
                       type="button"
                       onClick={() => void send(s)}
-                      className="text-left rounded-[3px] border border-line bg-[#fbfbf8] px-4 py-3 text-[0.9375rem] text-ink hover:border-line-strong hover:bg-white transition-colors duration-150"
+                      className="text-left rounded-sm border border-line bg-surface-alt px-4 py-3 text-base text-text hover:border-line-strong hover:bg-surface"
                     >
                       {s}
                     </button>
@@ -174,12 +174,11 @@ export function TutorWorkspace() {
                 {messages.map((m) => (
                   <div key={m.id} className={cn("flex", m.role === "user" ? "justify-end" : "justify-start")}>
                     {m.role === "user" ? (
-                      <div className="max-w-[85%] rounded-[6px] rounded-br-[2px] bg-teal px-4 py-3 text-[0.9375rem] leading-[1.7] text-white">
+                      <div className="max-w-[85%] rounded-md  bg-accent px-4 py-3 text-base leading-normal text-surface">
                         {m.content}
                       </div>
                     ) : (
-                      <div className="max-w-[90%] rounded-[6px] rounded-bl-[2px] border border-line bg-[#fbfbf8] px-4 py-4 sm:px-5">
-                        <p className="mb-2 font-mono text-[0.625rem] font-medium tracking-[0.1em] text-teal uppercase">Tutor</p>
+                      <div className="max-w-[90%] rounded-md  border border-line bg-surface-alt px-4 py-4 sm:px-6">
                         <div>{renderContent(m.content)}</div>
                       </div>
                     )}
@@ -187,14 +186,14 @@ export function TutorWorkspace() {
                 ))}
                 {isThinking && (
                   <div className="flex justify-start">
-                    <div className="rounded-[6px] border border-line bg-[#fbfbf8] px-4 py-3 text-[0.875rem] text-ink-soft">
+                    <div className="rounded-md border border-line bg-surface-alt px-4 py-3 text-sm text-text-soft">
                       Thinking through it...
                     </div>
                   </div>
                 )}
                 {error && (
-                  <div className="flex items-start gap-2.5 rounded-[4px] border border-[#f0d4d1] bg-danger-soft px-4 py-3 text-[0.875rem] text-[#8a3a30]" role="alert">
-                    <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+                  <div className="flex items-start gap-2 rounded-sm border border-danger bg-danger-soft px-4 py-3 text-sm text-danger" role="alert">
+                    <AlertCircle size={16} className="mt-1 shrink-0" aria-hidden="true" />
                     <p>{error}</p>
                   </div>
                 )}
@@ -202,7 +201,7 @@ export function TutorWorkspace() {
             )}
           </div>
 
-          <div className="border-t border-line px-4 py-4 sm:px-5">
+          <div className="px-4 py-4 sm:px-6">
             <form
               className="flex items-end gap-2"
               onSubmit={(e) => {
@@ -224,49 +223,49 @@ export function TutorWorkspace() {
                 }}
                 placeholder="Ask about a topic..."
                 rows={1}
-                className="min-h-[44px] max-h-32 flex-1 resize-none rounded-[3px] border border-line-strong bg-paper px-3 py-2.5 text-[16px] sm:text-[0.9375rem] leading-[1.5] text-ink placeholder:text-ink-soft focus:outline-none focus:border-teal focus:ring-1 focus:ring-teal"
+                className="min-h-[44px] max-h-32 flex-1 resize-none rounded-sm border border-line-strong bg-bg px-3 py-3 text-base text-text placeholder:text-text-soft"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isThinking}
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-[3px] bg-teal text-white transition-colors duration-150 hover:bg-teal-deep disabled:opacity-40 disabled:pointer-events-none"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-sm bg-accent text-surface hover:bg-accent-strong disabled:opacity-40 disabled:pointer-events-none"
                 aria-label="Send question"
               >
                 <ArrowUp size={18} aria-hidden="true" />
               </button>
             </form>
-            <p className="mt-2 text-[0.75rem] text-ink-soft">
-              Press Enter to send. The tutor can make mistakes - check important answers with your teacher or textbook.
+            <p className="mt-2 text-xs text-text-soft">
+              Press Enter to send. The tutor can make mistakes — check important answers with your teacher or textbook.
             </p>
           </div>
         </div>
       </div>
 
       <aside className="lg:col-span-4">
-        <div className="rounded-[6px] border border-line bg-paper-warm/70 p-5">
-          <p className="text-[0.875rem] font-medium text-ink">How to get a good answer</p>
-          <ul className="mt-3 space-y-2.5 text-[0.875rem] leading-[1.65] text-ink-muted">
-            <li className="flex gap-2"><span className="text-teal mt-0.5">•</span><span>Name the subject and your level (e.g. SS2, JAMB).</span></li>
-            <li className="flex gap-2"><span className="text-teal mt-0.5">•</span><span>Ask for a worked example if the idea feels abstract.</span></li>
-            <li className="flex gap-2"><span className="text-teal mt-0.5">•</span><span>Say &ldquo;explain it more simply&rdquo; if you&rsquo;re stuck.</span></li>
-            <li className="flex gap-2"><span className="text-teal mt-0.5">•</span><span>Ask for a practice question to test yourself.</span></li>
+        <div className="rounded-md border border-line bg-surface-alt/70 p-6">
+          <p className="text-sm font-semibold text-text">How to get a good answer</p>
+          <ul className="mt-3 space-y-2 text-base leading-normal text-text-muted">
+            <li className="flex gap-2"><span>Name the subject and your level (e.g. SS2, JAMB).</span></li>
+            <li className="flex gap-2"><span>Ask for a worked example if the idea feels abstract.</span></li>
+            <li className="flex gap-2"><span>Say &ldquo;explain it more simply&rdquo; if you&rsquo;re stuck.</span></li>
+            <li className="flex gap-2"><span>Ask for a practice question to test yourself.</span></li>
           </ul>
         </div>
-        <div className="mt-4 rounded-[6px] border border-line bg-white p-5">
-          <div className="flex items-center gap-2 text-ink">
-            <BookOpen size={16} className="text-teal" aria-hidden="true" />
-            <p className="text-[0.875rem] font-medium">Prefer a structured lesson?</p>
+        <div className="mt-4 rounded-md border border-line bg-surface p-6">
+          <div className="flex items-center gap-2 text-text">
+            <BookOpen size={16} className="text-accent" aria-hidden="true" />
+            <p className="text-sm font-semibold">Prefer a structured lesson?</p>
           </div>
-          <p className="mt-2 text-[0.875rem] leading-[1.65] text-ink-muted">
+          <p className="mt-2 text-base leading-normal text-text-muted">
             Browse topics by subject and work through them step by step.
           </p>
-          <Link href="/topics" className="mt-3 inline-flex text-[0.875rem] font-medium text-teal hover:text-teal-deep">
+          <Link href="/topics" className="mt-3 inline-flex text-sm font-semibold text-accent hover:text-accent-strong">
             Go to topics →
           </Link>
         </div>
-        <div className="mt-4 rounded-[6px] border border-[#ead9a8] bg-amber-soft/60 p-5">
-          <p className="text-[0.8125rem] font-medium text-ink">About AI answers</p>
-          <p className="mt-2 text-[0.8125rem] leading-[1.7] text-ink-muted">
+        <div className="mt-4 rounded-md border border-notice bg-notice/60 p-6">
+          <p className="text-sm font-semibold text-text">About AI answers</p>
+          <p className="mt-2 text-base leading-normal text-text-muted">
             SparqLearn uses AI to explain topics. It can be wrong or incomplete. Use it to learn and practise, and confirm important answers with your teacher, textbook, or syllabus.
           </p>
         </div>
