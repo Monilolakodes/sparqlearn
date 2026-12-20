@@ -26,8 +26,8 @@ const faqs = [
     a: "Practice questions on this demo are labelled as practice questions. When verified past questions are published, they will be clearly labelled with their source and year.",
   },
   {
-    q: "Can the AI tutor be wrong?",
-    a: "Yes. The tutor is designed to help you learn, but it can make mistakes. Check important answers with your teacher, textbook, or official syllabus. You can also report an incorrect answer through this contact page.",
+    q: "Can the AI Tutor make mistakes?",
+    a: "Yes. The tutor is designed to help you understand topics step by step, but it can miss details or make mistakes. Check important exam answers with your teacher, textbook, or syllabus, and report incorrect answers through this page.",
   },
   {
     q: "Which exams are covered?",
@@ -41,10 +41,10 @@ export default function ContactPage() {
       <div className="bg-surface-alt/60">
         <div className="container-page py-12 md:py-16">
           <h1 className="mt-4 font-serif text-3xl text-balance max-w-[18ch]">
-            How can studysparq help?
+            Need help or want Premium access?
           </h1>
           <p className="mt-6 max-w-[38rem] text-lg leading-normal text-text-muted text-pretty">
-            Ask a question, report a problem, or enquire about Premium access. You can also email the team directly.
+            Ask a question, report a problem, or contact the team about Premium access. You can also email directly.
           </p>
         </div>
       </div>

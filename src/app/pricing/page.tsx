@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Start free with no account. Premium gives expanded access for ₦24,000 — contact the studysparq team to get started.",
+  description: "Start free with no account. Premium gives expanded learning access for ₦24,000. Contact the studysparq team to get started.",
 };
 
 const rows: { feature: string; starter: string | boolean; premium: string | boolean }[] = [
@@ -30,11 +30,10 @@ export default function PricingPage() {
       <div className="bg-surface-alt/60">
         <div className="container-page py-12 md:py-16">
           <h1 className="mt-4 font-serif text-3xl text-balance max-w-[18ch]">
-            Start free. Go further when you’re ready.
+            Start free. Add more support when you need it.
           </h1>
           <p className="mt-6 max-w-[40rem] text-lg leading-normal text-text-muted text-pretty">
-            Use the Starter plan on the website with no account. If you want expanded access,
-            Premium is available through the studysparq team.
+            Use Starter on the website with no account. If you want broader learning access and saved progress, Premium is available through the studysparq team.
           </p>
         </div>
       </div>
@@ -48,15 +47,15 @@ export default function PricingPage() {
               <span className="font-serif text-3xl text-text">Free</span>
             </div>
             <p className="mt-3 text-base leading-normal text-text-muted max-w-[28rem]">
-              A useful way to learn and practise. No account needed — open the site and start.
+              A practical way to start learning. No account needed — ask a question, study a topic, and try practice questions.
             </p>
             <ul className="mt-6 space-y-3 flex-1">
               {[
-                "Use the AI tutor on selected topics",
+                "Ask the AI Tutor on selected topics",
                 "Study topic explanations by subject",
-                "Try sample exam practice questions",
+                "Try sample WAEC, JAMB and NECO practice questions",
                 "Use available virtual practicals",
-                "See answer explanations and review mistakes",
+                "See answer explanations and learn from mistakes",
               ].map((item) => (
                 <li key={item} className="flex gap-3 text-base text-text-muted">
                   <Check size={16} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
@@ -65,7 +64,7 @@ export default function PricingPage() {
               ))}
             </ul>
             <div className="mt-8">
-              <ButtonLink href="/learn" className="w-full sm:w-auto justify-center">Start learning free</ButtonLink>
+              <ButtonLink href="/learn" className="w-full sm:w-auto justify-center">Try the AI Tutor free</ButtonLink>
             </div>
           </div>
 
@@ -80,14 +79,13 @@ export default function PricingPage() {
             </div>
             <p className="mt-1 text-sm text-text-soft">Billing period to be confirmed.</p>
             <p className="mt-3 text-base leading-normal text-text-muted max-w-[28rem]">
-              Expanded learning access for students who want more coverage and deeper practice.
-              Premium requires an account.
+              For students who want broader coverage, more practice, and learning progress saved in one account.
             </p>
             <ul className="mt-6 space-y-3 flex-1">
               {[
-                "Expanded AI tutor access",
+                "Expanded access to the AI Tutor",
                 "Broader subject and exam coverage (as available)",
-                "More practice questions and feedback",
+                "More practice questions with answer explanations",
                 "Expanded virtual practicals",
                 "Saved progress and learning history",
               ].map((item) => (

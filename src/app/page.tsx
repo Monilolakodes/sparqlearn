@@ -16,7 +16,7 @@ const pillars = [
     icon: MessageCircle,
     title: "AI Tutor",
     description:
-      "Ask a question in plain language. Get a clear explanation, a worked example and a follow-up question to check your understanding.",
+      "Ask in plain language and get a step-by-step explanation, a worked example, and a follow-up that checks your understanding.",
     href: "/learn",
     note: "Free to try",
   },
@@ -24,7 +24,7 @@ const pillars = [
     icon: BookOpen,
     title: "Guided topics",
     description:
-      "Learn by subject and topic, with explanations broken into steps you can follow at your own pace.",
+      "Learn by subject and topic with explanations that break difficult ideas into clear steps you can revisit at your own pace.",
     href: "/topics",
     note: "Six subjects available",
   },
@@ -32,7 +32,7 @@ const pillars = [
     icon: FlaskConical,
     title: "Virtual practicals",
     description:
-      "Explore practical concepts by changing variables and seeing what happens, before or after the lab.",
+      "Test practical concepts by changing variables and seeing the result, so the idea makes sense before you memorise it.",
     href: "/practicals",
     note: "Interactive simulations",
   },
@@ -40,7 +40,7 @@ const pillars = [
     icon: GraduationCap,
     title: "Exam centre",
     description:
-      "Practise questions built around WAEC, JAMB and NECO. See the answer and the reason behind it.",
+      "Practise WAEC, JAMB and NECO-style questions with explanations that show why an answer is right or wrong.",
     href: "/exam",
     note: "WAEC, JAMB and NECO",
   },
@@ -48,7 +48,7 @@ const pillars = [
     icon: CheckCircle2,
     title: "Practice centre",
     description:
-      "Work through topic quizzes and mixed sets. Review what you got wrong and try again.",
+      "Work through topic quizzes and mixed sets, learn from mistakes, and see which areas need another pass.",
     href: "/practice",
     note: "Feedback on every answer",
   },
@@ -56,7 +56,7 @@ const pillars = [
     icon: BarChart3,
     title: "Your progress",
     description:
-      "See where you are strong and which topics need another look. Available when you sign in.",
+      "See where you are strong and which topics need more attention when you sign in.",
     href: "/account",
     note: "With an account",
   },
@@ -68,12 +68,12 @@ const howItWorks = [
     description: "Type a question the way you would ask a teacher, or choose a subject and topic to study.",
   },
   {
-    title: "Learn the idea",
-    description: "Read a step-by-step explanation, see a worked example and ask follow-ups until it makes sense.",
+    title: "Get a clear explanation",
+    description: "The tutor breaks the idea into steps, shows a worked example, and answers follow-up questions until it makes sense.",
   },
   {
-    title: "Practise and revisit",
-    description: "Try questions, check your answers and focus the next session on topics that need work.",
+    title: "Practise and improve",
+    description: "Try exam-style questions, learn from each answer, and focus your next session on the topics that need work.",
   },
 ];
 
@@ -88,32 +88,31 @@ export default function Home() {
         <div className="container-page grid gap-12 py-16 md:grid-cols-12 md:gap-12 md:py-24">
           <div className="md:col-span-7">
             <h1 className="max-w-[13ch] text-4xl text-text">
-              Understand the <span className="pen-mark">topic</span>. Not just the answer.
+              From confusion to <span className="pen-mark">understanding</span>.
             </h1>
             <p className="mt-8 max-w-[54ch] text-lg leading-normal text-text-muted text-pretty">
-              studysparq is a learning space for Nigerian students preparing for WAEC, JAMB and NECO.
-              Ask questions, read clear explanations and practise exam questions.
-              Starter works without an account.
+              studysparq is an AI learning engine for Nigerian students. Ask a difficult question,
+              get an explanation that fits how you learn, and practise for WAEC, JAMB and NECO with feedback that shows what to improve next.
             </p>
             <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center">
               <ButtonLink href="/learn" className="w-full sm:w-auto">
-                Start learning free
+                Ask the AI Tutor
                 <ArrowRight size={16} aria-hidden="true" />
               </ButtonLink>
               <ButtonLink href="/exam" variant="secondary" className="w-full sm:w-auto">
-                Browse exam questions
+                Practise exam questions
               </ButtonLink>
             </div>
             <p className="mt-8 max-w-[52ch] text-base leading-normal text-text-muted">
-              Starter needs no sign-up. Explanations cover the reasoning, and question sources are labelled.
+              Free to start. No account needed for Starter. Important answers should still be checked against your teacher, textbook, or syllabus.
             </p>
           </div>
 
           <div className="md:col-span-5 md:pt-4">
             <div className="rounded-lg border border-line bg-surface p-6">
-              <h2 className="text-xl text-text">Try the tutor</h2>
+              <h2 className="text-xl text-text">Ask the AI Tutor</h2>
               <p className="mt-2 text-base leading-normal text-text-muted">
-                Pick a question to see how the tutor explains a topic step by step.
+                Pick a question to see how studysparq breaks a topic into clear, workable steps.
               </p>
               <div className="mt-6 space-y-2">
                 {[
@@ -136,7 +135,7 @@ export default function Home() {
                 ))}
               </div>
               <p className="mt-6 text-base leading-normal text-text-muted">
-                Ask follow-ups and worked examples. Check important answers with a teacher or textbook.
+                Ask follow-ups, request worked examples, and keep going until the idea clicks.
               </p>
             </div>
           </div>
@@ -146,8 +145,7 @@ export default function Home() {
       <section className="bg-surface-alt py-6">
         <div className="container-page max-w-[110ch]">
           <p className="text-sm leading-normal text-text-muted">
-            Starter is free and needs no account. Content is built around WAEC, JAMB and NECO.
-            Practice questions are labelled by source; verified past questions will show their year.
+            Free to start, with no account needed for Starter. Built for WAEC, JAMB and NECO. Practice questions are labelled by source, and verified past questions will show their year.
           </p>
         </div>
       </section>
@@ -156,12 +154,11 @@ export default function Home() {
         <div className="container-page">
           <div className="grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <h2 className="max-w-[18ch] text-3xl text-text">One place to study.</h2>
+              <h2 className="max-w-[18ch] text-3xl text-text">One place to learn, practise, and improve.</h2>
             </div>
             <div className="md:col-span-5">
               <p className="max-w-[52ch] text-lg leading-normal text-text-muted text-pretty">
-                Each section is built around a real study task: understanding a topic, working
-                through exam questions or testing an idea in a practical.
+                Each part of studysparq supports a real study moment: making sense of a topic, practising exam questions, or testing an idea in a practical.
               </p>
             </div>
           </div>
@@ -198,9 +195,9 @@ export default function Home() {
         <div className="container-page">
           <div className="grid gap-12 md:grid-cols-12 md:gap-12">
             <div className="md:col-span-4">
-              <h2 className="text-3xl text-balance">A study loop you can follow.</h2>
+              <h2 className="text-3xl text-balance">A study loop that keeps you moving.</h2>
               <p className="mt-4 text-lg leading-normal text-text-muted text-pretty">
-                Start with one question. Build from there.
+                Start with one question. Leave with a clearer next step.
               </p>
             </div>
             <div className="md:col-span-8">
@@ -221,9 +218,9 @@ export default function Home() {
         <div className="container-page">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-3xl text-balance">Start with what you are studying.</h2>
+              <h2 className="text-3xl text-balance">Start with the topic in front of you.</h2>
               <p className="mt-3 max-w-[52ch] text-lg leading-normal text-text-muted">
-                Four examples from the topic library. More are added as coverage is reviewed.
+                Explore a topic with guided explanations you can come back to. More subjects and lessons are added as they are reviewed.
               </p>
             </div>
             <Link href="/topics" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-text hover:text-accent active:text-accent">
@@ -253,10 +250,9 @@ export default function Home() {
       <section className="section-pad bg-bg">
         <div className="container-page grid gap-12 md:grid-cols-12 md:gap-12 items-start">
           <div className="md:col-span-5">
-            <h2 className="text-3xl text-balance">Practise the way the exam asks.</h2>
+            <h2 className="text-3xl text-balance">Practise for the exam. Learn from every answer.</h2>
             <p className="mt-4 text-lg leading-normal text-text-muted text-pretty">
-              Work through questions by subject and exam type. After each answer you see a plain
-              explanation, so a wrong answer becomes something you understand.
+              Work through WAEC, JAMB and NECO-style questions by subject. Each answer comes with a clear explanation, so mistakes become part of your revision.
             </p>
             <p className="mt-6 text-base text-text-muted">WAEC, JAMB / UTME and NECO.</p>
             <div className="mt-8">
@@ -266,7 +262,7 @@ export default function Home() {
               </ButtonLink>
             </div>
             <p className="mt-6 max-w-[52ch] text-base leading-normal text-text-soft">
-              Practice questions are labelled. Verified past questions will show their source and year.
+              Practice questions are clearly labelled. Verified past questions will show their source and year.
             </p>
           </div>
           <div className="md:col-span-7">
@@ -279,10 +275,9 @@ export default function Home() {
         <div className="container-page">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-[56ch]">
-              <h2 className="text-3xl text-balance">Try the experiment. See the idea.</h2>
+              <h2 className="text-3xl text-balance">See the concept in action.</h2>
               <p className="mt-4 text-lg leading-normal text-text-muted text-pretty">
-                Change the variables, watch the result and read what it means. Simulations are digital
-                models, useful for learning and not a replacement for every real lab.
+                Change the variables, watch what happens, and connect the result to the theory. These simulations are digital models for learning, not a replacement for every real lab.
               </p>
             </div>
             <Link href="/practicals" className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-text hover:text-accent active:text-accent">
@@ -316,10 +311,9 @@ export default function Home() {
         <div className="container-page">
           <div className="grid gap-8 rounded-md border border-line bg-surface p-6 sm:p-8 md:grid-cols-12 md:items-end md:gap-12">
             <div className="md:col-span-7">
-              <h2 className="text-3xl text-balance">Start free. Go further when ready.</h2>
+              <h2 className="text-3xl text-balance">Start free. Get more support when you need it.</h2>
               <p className="mt-4 max-w-[56ch] text-lg leading-normal text-text-muted text-pretty">
-                Starter works without an account. Premium costs <span className="font-semibold text-text tabular-nums">₦24,000</span> and
-                requires an account. Contact the team to arrange access.
+                Starter gives you free access with no account. Premium costs <span className="font-semibold text-text tabular-nums">₦24,000</span> and includes broader learning access with an account. Contact the team to arrange it.
               </p>
             </div>
             <div className="md:col-span-5 md:flex md:justify-end md:pb-1">
@@ -340,14 +334,14 @@ export default function Home() {
         <div className="container-page">
           <div className="max-w-[60ch]">
             <h2 className="text-3xl text-balance">
-              Pick one topic and start there.
+              Bring one hard question. Start there.
             </h2>
             <p className="mt-6 text-lg leading-normal text-text-muted text-pretty max-w-[52ch]">
-              A useful study session can be short. Start with one question and work through it.
+              A useful study session can be short. Ask one question, understand the answer, and build from there.
             </p>
             <div className="mt-8">
               <ButtonLink href="/learn">
-                Start learning free
+                Ask the AI Tutor
                 <ArrowRight size={16} aria-hidden="true" />
               </ButtonLink>
             </div>

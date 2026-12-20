@@ -63,7 +63,7 @@ export function SiteHeader() {
             href="/learn"
             className="group inline-flex items-center gap-2 rounded-sm bg-accent px-4 py-3 text-sm font-semibold text-surface hover:bg-accent-strong active:bg-accent-strong on-accent"
           >
-            Start learning
+            Ask the AI Tutor
             <ArrowRight size={14} className="transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         </div>
@@ -110,7 +110,7 @@ export function SiteHeader() {
                 onClick={() => setOpen(false)}
                 className="inline-flex items-center gap-2 rounded-sm bg-accent px-4 py-3 text-base font-semibold text-surface active:bg-accent-strong on-accent"
               >
-                Start learning
+                Ask the AI Tutor
                 <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </div>

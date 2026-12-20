@@ -39,7 +39,7 @@ export function SiteFooter() {
               studysparq
             </p>
             <p className="mt-4 max-w-[30ch] text-base leading-normal text-text-muted">
-              A learning space for Nigerian students preparing for WAEC, JAMB and NECO.
+              An AI learning engine for Nigerian students preparing for WAEC, JAMB and NECO.
             </p>
             <a
               href="mailto:hello@studysparq.com"
@@ -73,7 +73,7 @@ export function SiteFooter() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
             <Link href="/contact#privacy" className="inline-flex min-h-11 items-center hover:text-text active:text-text">Privacy</Link>
             <Link href="/contact" className="inline-flex min-h-11 items-center hover:text-text active:text-text">Contact</Link>
-            <span>AI can make mistakes. Check important answers.</span>
+            <span>AI explanations can miss things. Check important answers.</span>
           </div>
         </div>
       </div>

@@ -42,11 +42,10 @@ export function AccountClient() {
       <div className="bg-surface-alt/60">
         <div className="container-page py-12 md:py-16">
           <h1 className="mt-4 font-serif text-3xl text-balance max-w-[18ch]">
-            Your learning, in one place.
+            Keep your learning in one place.
           </h1>
           <p className="mt-6 max-w-[40rem] text-lg leading-normal text-text-muted text-pretty">
-            You don’t need an account to use the free Starter experience. An account is for
-            Premium access and saved progress.
+            You don’t need an account to use Starter. Sign in when you want Premium access and a place to keep your learning progress.
           </p>
         </div>
       </div>
@@ -167,10 +166,10 @@ export function AccountClient() {
                 <p className="text-sm font-semibold">No account needed for Starter</p>
               </div>
               <p className="mt-2 text-base leading-normal text-text-muted">
-                You can use the AI tutor, browse topics, and try practice questions without signing in.
+                You can ask the AI Tutor, browse topics, and try practice questions without signing in.
               </p>
               <Link href="/learn" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-strong">
-                Start learning
+                Ask the AI Tutor
                 <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </div>

@@ -76,7 +76,7 @@ export default async function TopicPage({ params }: Props) {
               <div className="mt-6 pt-6 space-y-3">
                 <ButtonLink href={`/learn?q=${encodeURIComponent(`Explain ${topic.title} in ${subject.name} for a secondary school student`)}`} variant="secondary" size="sm" className="w-full justify-center">
                   <MessageCircle size={15} aria-hidden="true" />
-                  Ask the tutor about this
+                  Ask the AI Tutor about this
                 </ButtonLink>
                 <ButtonLink href={`/practice?subject=${encodeURIComponent(subject.name)}&topic=${encodeURIComponent(topic.title)}`} variant="ghost" size="sm" className="w-full justify-center">
                   <CheckCircle2 size={15} aria-hidden="true" />

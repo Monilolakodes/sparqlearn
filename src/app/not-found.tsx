@@ -17,7 +17,7 @@ export default function NotFound() {
             That page is not here.
           </h1>
           <p className="mt-6 text-lg leading-normal text-text-muted text-pretty">
-            The address does not match a studysparq page. The links below lead to the main study areas.
+            The address does not match a studysparq page. Use the links below to get back to learning.
           </p>
         </div>
 

@@ -14,9 +14,9 @@ type Message = {
 
 const suggestions = [
   "Explain photosynthesis like I’m in SS2",
-  "How do I solve quadratic equations?",
+  "How do I solve quadratic equations step by step?",
   "What is Newton’s second law?",
-  "What is the difference between demand and supply?",
+  "Help me understand the difference between demand and supply",
 ];
 
 function renderContent(text: string) {
@@ -131,8 +131,8 @@ export function TutorWorkspace() {
                 <Sparkles size={14} aria-hidden="true" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-text">studysparq tutor</p>
-                <p className="text-xs text-text-soft">AI-powered — check important answers</p>
+                <p className="text-sm font-semibold text-text">studysparq AI Tutor</p>
+                <p className="text-xs text-text-soft">Personalised explanations — check important answers</p>
               </div>
             </div>
             {messages.length > 0 && (
@@ -151,10 +151,10 @@ export function TutorWorkspace() {
             {messages.length === 0 ? (
               <div className="mx-auto max-w-[32rem] py-8 sm:py-12">
                 <p className="font-serif text-xl text-text">
-                  What do you want to understand today?
+                  What do you want to understand?
                 </p>
                 <p className="mt-2 text-base leading-normal text-text-muted">
-                  Pick a suggestion or type your own question below.
+                  Ask a question, paste a problem, or pick a suggestion. The tutor will explain it step by step.
                 </p>
                 <div className="mt-6 flex flex-col gap-2">
                   {suggestions.map((s) => (
@@ -221,7 +221,7 @@ export function TutorWorkspace() {
                     void send(input);
                   }
                 }}
-                placeholder="Ask about a topic..."
+                placeholder="Ask a question or paste a problem..."
                 rows={1}
                 className="min-h-[44px] max-h-32 flex-1 resize-none rounded-sm border border-line-strong bg-bg px-3 py-3 text-base text-text placeholder:text-text-soft"
               />
@@ -229,13 +229,13 @@ export function TutorWorkspace() {
                 type="submit"
                 disabled={!input.trim() || isThinking}
                 className="inline-flex size-11 shrink-0 items-center justify-center rounded-sm bg-accent text-surface hover:bg-accent-strong disabled:opacity-40 disabled:pointer-events-none"
-                aria-label="Send question"
+                aria-label="Ask the tutor"
               >
                 <ArrowUp size={18} aria-hidden="true" />
               </button>
             </form>
             <p className="mt-2 text-xs text-text-soft">
-              Press Enter to send. The tutor can make mistakes — check important answers with your teacher or textbook.
+              Press Enter to send. Use the explanation to learn the method, then check important exam answers with your teacher or textbook.
             </p>
           </div>
         </div>
@@ -243,12 +243,12 @@ export function TutorWorkspace() {
 
       <aside className="lg:col-span-4">
         <div className="rounded-md border border-line bg-surface-alt/70 p-6">
-          <p className="text-sm font-semibold text-text">How to get a good answer</p>
+          <p className="text-sm font-semibold text-text">Get a more useful answer</p>
           <ul className="mt-3 space-y-2 text-base leading-normal text-text-muted">
-            <li className="flex gap-2"><span>Name the subject and your level (e.g. SS2, JAMB).</span></li>
-            <li className="flex gap-2"><span>Ask for a worked example if the idea feels abstract.</span></li>
-            <li className="flex gap-2"><span>Say &ldquo;explain it more simply&rdquo; if you&rsquo;re stuck.</span></li>
-            <li className="flex gap-2"><span>Ask for a practice question to test yourself.</span></li>
+            <li className="flex gap-2"><span>Name the subject and your level (for example, SS2 or JAMB).</span></li>
+            <li className="flex gap-2"><span>Ask for a worked example when a concept feels abstract.</span></li>
+            <li className="flex gap-2"><span>Say where you got stuck so the explanation can focus there.</span></li>
+            <li className="flex gap-2"><span>Ask for a practice question after the explanation to test yourself.</span></li>
           </ul>
         </div>
         <div className="mt-4 rounded-md border border-line bg-surface p-6">
@@ -257,16 +257,16 @@ export function TutorWorkspace() {
             <p className="text-sm font-semibold">Prefer a structured lesson?</p>
           </div>
           <p className="mt-2 text-base leading-normal text-text-muted">
-            Browse topics by subject and work through them step by step.
+            Browse topics by subject and work through guided explanations at your own pace.
           </p>
           <Link href="/topics" className="mt-3 inline-flex text-sm font-semibold text-accent hover:text-accent-strong">
             Go to topics →
           </Link>
         </div>
         <div className="mt-4 rounded-md border border-notice bg-notice/60 p-6">
-          <p className="text-sm font-semibold text-text">About AI answers</p>
+          <p className="text-sm font-semibold text-text">A note on accuracy</p>
           <p className="mt-2 text-base leading-normal text-text-muted">
-            studysparq uses AI to explain topics. It can be wrong or incomplete. Use it to learn and practise, and confirm important answers with your teacher, textbook, or syllabus.
+            The tutor is here to help you understand. It can still miss details or make mistakes, so confirm important exam answers with your teacher, textbook, or syllabus.
           </p>
         </div>
       </aside>

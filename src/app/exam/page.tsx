@@ -4,7 +4,7 @@ import { ExamBrowser } from "./exam-browser";
 
 export const metadata: Metadata = {
   title: "Exam Centre",
-  description: "Practise for WAEC, JAMB/UTME and NECO with questions organised by subject and exam.",
+  description: "Practise for WAEC, JAMB/UTME and NECO with exam-style questions and clear explanations for every answer.",
 };
 
 export default function ExamPage() {
@@ -13,11 +13,10 @@ export default function ExamPage() {
       <div className="bg-surface-alt/60">
         <div className="container-page py-12 md:py-16">
           <h1 className="mt-4 font-serif text-3xl text-balance max-w-[18ch]">
-            Practise for the exam that matters to you.
+            Practise for the exam. Understand the answer.
           </h1>
           <p className="mt-6 max-w-[40rem] text-lg leading-normal text-text-muted text-pretty">
-            Choose an exam, pick a subject, and work through practice questions. Every answer
-            comes with an explanation. Questions are labelled by source.
+            Choose WAEC, JAMB/UTME or NECO, pick a subject, and work through exam-style questions. Each answer includes an explanation so you can learn from every attempt.
           </p>
         </div>
       </div>

@@ -5,7 +5,7 @@ import { simulations } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Virtual practicals",
-  description: "Interactive simulations that help you explore practical concepts by changing variables and seeing results.",
+  description: "Interactive simulations that help you understand practical concepts by changing variables and seeing what changes.",
 };
 
 export default function PracticalsPage() {
@@ -14,12 +14,10 @@ export default function PracticalsPage() {
       <div className="bg-surface-alt/60">
         <div className="container-page py-12 md:py-16">
           <h1 className="mt-4 font-serif text-3xl text-balance max-w-[18ch]">
-            Try the experiment. See the idea.
+            See the concept, not just the formula.
           </h1>
           <p className="mt-6 max-w-[40rem] text-lg leading-normal text-text-muted text-pretty">
-            These simulations let you change variables and observe the result. They’re built to
-            help you understand the concept — they’re digital models, not a replacement for every
-            real laboratory.
+            Change the variables, watch the result, and make sense of what the numbers mean. These simulations are digital learning models, not a replacement for every real laboratory.
           </p>
         </div>
       </div>

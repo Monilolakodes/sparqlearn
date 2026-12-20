@@ -109,7 +109,7 @@ export function PracticeWorkspace() {
                 disabled={questions.length === 0}
                 className="inline-flex items-center gap-2 rounded-sm bg-accent px-6 py-3 text-base font-semibold text-surface hover:bg-accent-strong disabled:opacity-40 disabled:pointer-events-none"
               >
-                Start practice
+                Start practice session
                 <ArrowRight size={16} aria-hidden="true" />
               </button>
               <span className="text-sm text-text-muted">

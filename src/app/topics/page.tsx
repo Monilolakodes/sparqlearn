@@ -5,7 +5,7 @@ import { subjects } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Topics",
-  description: "Browse subjects and topics. Learn step by step with clear explanations.",
+  description: "Browse subjects and learn with clear, step-by-step explanations you can revisit at your own pace.",
 };
 
 export default function TopicsPage() {
@@ -14,11 +14,10 @@ export default function TopicsPage() {
       <div className="bg-surface-alt/60">
         <div className="container-page py-12 md:py-16">
           <h1 className="mt-4 font-serif text-3xl text-balance max-w-[18ch]">
-            Study by subject, one topic at a time.
+            Learn the topic, one clear step at a time.
           </h1>
           <p className="mt-6 max-w-[38rem] text-lg leading-normal text-text-muted text-pretty">
-            Pick a subject, choose a topic, and work through a clear explanation at your own pace.
-            These are the subjects available in this demo.
+            Pick a subject, choose a topic, and work through a guided explanation at your own pace. When something is still unclear, take the question to the AI Tutor.
           </p>
         </div>
       </div>

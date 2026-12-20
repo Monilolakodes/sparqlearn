@@ -27,11 +27,11 @@ const body = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: {
-    default: "studysparq — Exam prep for Nigerian students",
+    default: "studysparq — Your AI learning engine",
     template: "%s — studysparq",
   },
   description:
-    "An AI-led learning space for Nigerian students. Understand topics, practise for WAEC, JAMB and NECO, and explore practicals — free to start, no account needed.",
+    "studysparq uses AI to help Nigerian students understand difficult topics, get personalised explanations, practise for WAEC, JAMB and NECO, and build real understanding.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
